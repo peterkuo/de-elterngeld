@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="de-elterngeld — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Elterngeld Basis vs Plus — Compare German Basiselterngeld (12+2) and ElterngeldPlus + Partnerschaftsbonus splits locally with zero data upload.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="de-elterngeld">
-  <meta property="og:description" content="de-elterngeld — a simple offline counter for phones, tablets and desktops.">
-  <title>de-elterngeld</title>
+  <meta property="og:title" content="Elterngeld Basis vs. Plus (DE)">
+  <meta property="og:description" content="Compare German Basiselterngeld (12+2) and ElterngeldPlus + Partnerschaftsbonus combinations locally without uploading salaries.">
+  <title>Elterngeld</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -25,24 +26,194 @@
 </head>
 <body>
   <main>
-    <header>
-      <strong dir="ltr">de-elterngeld</strong>
-      <small id="version" dir="ltr"></small>
-      <select id="language" aria-label="Language"></select>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong data-text="appTitle">Elterngeld</strong>
+          <span class="region-tag" data-text="regionBadge">Germany · BEEG</span>
+        </div>
+        <small class="version-line" dir="ltr"><span id="version"></span> · Beta <span class="by-taione">by TaiOne</span></small>
+      </div>
+      <div class="header-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
+
+    <section class="card hero-card" aria-labelledby="resultsHeading">
+      <div class="section-head">
+        <h2 id="resultsHeading" data-text="resultsHeading">Comparison vs. Pure Basis</h2>
+        <div class="action-group">
+          <button id="shareBtn" type="button" class="btn-primary" data-text="sharePlan">Share split</button>
+          <button id="reset" type="button" class="btn-subtle" data-text="clear">Reset</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric metric-primary">
+          <span class="metric-label" data-text="metricElterngeld">Total Elterngeld</span>
+          <output id="outElterngeld" class="num" dir="ltr">0 €</output>
+          <small id="outElterngeldDelta" class="delta num" dir="ltr"></small>
+        </div>
+        <div class="metric">
+          <span class="metric-label" data-text="metricHousehold">Elterngeld + Part-time</span>
+          <output id="outHousehold" class="num" dir="ltr">0 €</output>
+          <small id="outHouseholdDelta" class="delta num" dir="ltr"></small>
+        </div>
+        <div class="metric">
+          <span class="metric-label" data-text="metricDuration">Coverage Span</span>
+          <output id="outDuration" class="num" dir="ltr">0</output>
+          <small id="outDurationDelta" class="delta num" dir="ltr"></small>
+        </div>
+      </div>
+
+      <div class="rates-row">
+        <div class="rate-chip">
+          <span data-text="rateDetailA">Parent A rates</span>
+          <strong id="rateA" class="num" dir="ltr"></strong>
+        </div>
+        <div id="rateBWrap" class="rate-chip">
+          <span data-text="rateDetailB">Parent B rates</span>
+          <strong id="rateB" class="num" dir="ltr"></strong>
+        </div>
+      </div>
+
+      <div class="timeline-box">
+        <div class="timeline-head">
+          <span data-text="timelineHeading">Timeline Preview</span>
+          <span id="budgetStatus" class="budget-pill num"></span>
+        </div>
+        <div id="timelineChart" class="timeline-chart" aria-live="polite"></div>
+        <div class="legend">
+          <span class="leg-item"><i class="swatch swatch-basis"></i><span data-text="legendBasis">Basis</span></span>
+          <span class="leg-item"><i class="swatch swatch-plus"></i><span data-text="legendPlus">ElterngeldPlus</span></span>
+          <span class="leg-item"><i class="swatch swatch-bonus"></i><span data-text="legendBonus">Partnerschaftsbonus</span></span>
+        </div>
+      </div>
+
+      <div id="warningsBox" class="warnings" hidden></div>
+      <p class="disclaimer" data-text="disclaimer"></p>
     </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div class="workspace-grid">
+      <section class="card" aria-labelledby="presetsHeading">
+        <div class="section-head">
+          <h2 id="presetsHeading" data-text="presetsHeading">Split Strategy</h2>
+          <div class="segmented" role="group" aria-label="Family mode">
+            <button id="modeCouple" type="button" class="seg-btn is-active" aria-pressed="true" data-text="modeCouple">Couple (12+2)</button>
+            <button id="modeSingle" type="button" class="seg-btn" aria-pressed="false" data-text="modeSingle">Single parent (14)</button>
+          </div>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Presets">
+          <button id="presetBasis" type="button" class="preset-btn" data-text="presetBasis">Classic Basis (12+2)</button>
+          <button id="presetMix" type="button" class="preset-btn is-active" data-text="presetMix">Mix Basis + Plus</button>
+          <button id="presetMaxPlus" type="button" class="preset-btn" data-text="presetMaxPlus">Max Plus + Bonus</button>
+        </div>
+
+        <div class="split-list">
+          <div class="parent-block">
+            <h3 data-text="parentA">Parent A</h3>
+            <div class="stepper-grid">
+              <div class="stepper">
+                <span data-text="basisMonths">Basis</span>
+                <div class="stepper-ctrl">
+                  <button id="aBasisDec" type="button" class="step-btn" aria-label="Decrease Parent A Basis">−</button>
+                  <output id="aBasisVal" class="num" dir="ltr">6</output>
+                  <button id="aBasisInc" type="button" class="step-btn" aria-label="Increase Parent A Basis">+</button>
+                </div>
+              </div>
+              <div class="stepper">
+                <span data-text="plusMonths">Plus</span>
+                <div class="stepper-ctrl">
+                  <button id="aPlusDec" type="button" class="step-btn" aria-label="Decrease Parent A Plus">−</button>
+                  <output id="aPlusVal" class="num" dir="ltr">12</output>
+                  <button id="aPlusInc" type="button" class="step-btn" aria-label="Increase Parent A Plus">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="splitBBlock" class="parent-block">
+            <h3 data-text="parentB">Parent B</h3>
+            <div class="stepper-grid">
+              <div class="stepper">
+                <span data-text="basisMonths">Basis</span>
+                <div class="stepper-ctrl">
+                  <button id="bBasisDec" type="button" class="step-btn" aria-label="Decrease Parent B Basis">−</button>
+                  <output id="bBasisVal" class="num" dir="ltr">2</output>
+                  <button id="bBasisInc" type="button" class="step-btn" aria-label="Increase Parent B Basis">+</button>
+                </div>
+              </div>
+              <div class="stepper">
+                <span data-text="plusMonths">Plus</span>
+                <div class="stepper-ctrl">
+                  <button id="bPlusDec" type="button" class="step-btn" aria-label="Decrease Parent B Plus">−</button>
+                  <output id="bPlusVal" class="num" dir="ltr">0</output>
+                  <button id="bPlusInc" type="button" class="step-btn" aria-label="Increase Parent B Plus">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="bonusBlock" class="bonus-row">
+            <span class="bonus-label" data-text="bonusLabel">Partnerschaftsbonus (24–32 h/wk both)</span>
+            <div class="segmented" role="group" aria-label="Partnerschaftsbonus">
+              <button id="bonus0" type="button" class="seg-btn is-active" aria-pressed="true" data-text="bonusNone">0 mo</button>
+              <button id="bonus2" type="button" class="seg-btn" aria-pressed="false" data-text="bonus2">+2 mo each</button>
+              <button id="bonus3" type="button" class="seg-btn" aria-pressed="false" data-text="bonus3">+3 mo each</button>
+              <button id="bonus4" type="button" class="seg-btn" aria-pressed="false" data-text="bonus4">+4 mo each</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="incomeHeading">
+        <div class="section-head">
+          <h2 id="incomeHeading" data-text="incomeHeading">Monthly Net Income</h2>
+          <button id="sampleBtn" type="button" class="btn-subtle" data-text="loadExample">Sample</button>
+        </div>
+
+        <div class="income-grid">
+          <div class="parent-income">
+            <h3 data-text="parentA">Parent A</h3>
+            <label class="field">
+              <span data-text="preNet">Before birth (€/mo)</span>
+              <input id="aPre" type="number" inputmode="decimal" min="0" max="20000" step="50" value="2400">
+            </label>
+            <label class="field">
+              <span data-text="partNet">Part-time in Plus (€/mo)</span>
+              <input id="aPart" type="number" inputmode="decimal" min="0" max="20000" step="50" value="1100">
+            </label>
+          </div>
+
+          <div id="incomeBBlock" class="parent-income">
+            <h3 data-text="parentB">Parent B</h3>
+            <label class="field">
+              <span data-text="preNet">Before birth (€/mo)</span>
+              <input id="bPre" type="number" inputmode="decimal" min="0" max="20000" step="50" value="2800">
+            </label>
+            <label class="field">
+              <span data-text="partNet">Part-time in Plus (€/mo)</span>
+              <input id="bPart" type="number" inputmode="decimal" min="0" max="20000" step="50" value="1400">
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <p data-text="helpIntro"></p>
+    <h3 data-text="helpFormulaTitle"></h3>
+    <p data-text="helpFormulaBody"></p>
+    <h3 data-text="helpShareTitle"></h3>
+    <p data-text="helpShareBody"></p>
+    <p class="disclaimer" data-text="disclaimer"></p>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -67,11 +238,16 @@
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
+        <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore more tools by TaiOne ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=de-elterngeld&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button id="toastUndo" type="button" hidden data-text="undo">Undo</button>
+  </div>
 </body>
 </html>

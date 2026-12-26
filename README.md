@@ -1,42 +1,39 @@
-# de-elterngeld
+# Elterngeld Split (`de-elterngeld`)
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+> **Region-locked (DE)** · **Beta (`v001 · Beta`)** · [Public Directory](https://peterkuo.github.io/webApps/)
+
+A 100% local, zero-upload static Web App that compares German **Basiselterngeld (12+2 months)** against **ElterngeldPlus** and **Partnerschaftsbonus** combinations with part-time income (`Elterngeld-Netto`), running completely offline in the browser.
+
+## Core features
+
+- **Local BEEG calculation (2025/2026 rules)**: Computes the 65%–100% replacement rate (67% for €1,000–€1,200, sliding 67%→65% up to €1,240, 65% above, capped at €2,770 pre-birth net), monthly Basiselterngeld (€300–€1,800), and ElterngeldPlus (€150–€900, capped at half the full Basis amount with part-time income).
+- **Couple (12+2) & Single-parent (14) modes**: Instant presets (*Classic Basis*, *Mix Basis + Plus*, *Max Plus + Bonus*) plus fine-grained steppers for Parent A/B Basis & Plus months and Partnerschaftsbonus (+2/+3/+4 months each at 24–32 h/week).
+- **Statutory guardrails**: Live Basis-equivalent budget meter (`12` or `14`), warning if one parent exceeds 12 Basis-equivalents, and reminder for the April 2024 simultaneous Basiselterngeld limit (max 1 month in months 1–12).
+- **Privacy by design**: Salaries and plans stay in your browser (`localStorage`). The **Share split** action exports a readable summary and split-only URL hash (`#mode=...&ab=...`) without embedding salary numbers.
+- **Languages**: Native German (`de`) and English (`en`), with automatic fallback to `en` for other browser languages.
+
+## Disclaimer
+
+This tool provides non-binding model calculations based on BEEG 2025/2026 parameters (taxable income cap €175,000/year from April 2025). It is **not** legal or tax advice.
 
 ## Page views
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/de-elterngeld/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+On the official site (`https://peterkuo.github.io/de-elterngeld/`), [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/de-elterngeld/`. Local previews, offline launches and downloaded HTML files skip counting.
 
 ## Updates and offline use
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
-
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
+Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy; use **? → Check for updates and install** in the installed app to upgrade it. Use `Ctrl+S`, `⌘S`, or **? → Download offline HTML** to save a standalone single-file copy (`offline.html`).
 
 ## Development
 
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
+Use Node.js 22.15+ or 24+ and Git from the project root:
 
 ```sh
+node tools/icons.mjs
 node tools/prepare-preview.mjs
 node --test tools/verify.mjs
 node tools/preview.mjs
 ```
-
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
 
 ## Author and license
 

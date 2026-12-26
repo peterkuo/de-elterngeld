@@ -1,41 +1,36 @@
 # de-elterngeld 接手紀錄
 
+## 目標與地區定位
+
+- **產品定位**：德國育兒津貼（Elterngeld）Basis（12+2）vs. ElterngeldPlus + Partnerschaftsbonus 組合試算與比較工具，100% 本機零上傳家庭薪資。
+- **地區分類**：**(A) 硬法規／硬格式地區限定 App**，地區代碼 `DE`（公開清單標記 `data-region="DE"`）。
+- **介面語系例外（Beta 期）**：依 `../webapp-kit/languages.md` 豁免條款，產品內文 UI 僅提供德文（`de`）與英文（`en`），其餘語系自動回退 `en`；公開清單 `tools/directory-names.json` 已填齊 18 語系簡短名稱並標註 `(DE)`。
+- **版本狀態**：`v001 · Beta`（`version.js` 維持 `v001`，頁首低調顯示 `v001 · Beta by TaiOne`）。
+
 ## 施工前查核與適用條件
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+- **查核日期**：2026-12-26（依共用規範 `AGENTS.md`、`design.md`、`languages.md`、`legal.md`、`publishing.md`、`docs/TASTE.md`、`docs/LOCKING.md` 建立）。
+- **目標裝置**：一般全裝置工具（行動裝置 `390x844` 優先 + 桌機 `1280x800` 雙欄對照），無需特殊硬體、無聲音訊、無 Siri 捷徑需求。
+- **法規常數與免責**：依據 BEEG 2025/2026 基準（計薪淨額上限 2,770 €、替代率 65%–100%、Basiselterngeld 300–1,800 €、ElterngeldPlus 150–900 €、2025/04 起家庭年應稅所得 zvE 上限 175,000 €、2024/04 起出生第 1–12 月最多同時 1 個月 Basiselterngeld、Partnerschaftsbonus 每人額外 2–4 個月且雙方 24–32 小時/週）。結果區與「？」說明頁均明確標示「僅供本機試算參考，非正式法律／稅務意見」。
 
-## 預覽編號
+## 檔案分工、資料保存與離線單檔
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+- `calc.js`：純 BEEG 計算引擎（零 DOM 依賴）。
+- `app.js`、`index.html`、`style.css`：80/20 對比試算介面、SVG/CSS 時間軸預覽、Top-Layer `#toast` 含 Undo（R098/R099）、R053 隱私安全分享（只編碼月數結構 `#mode=&ab=&ap=&bb=&bp=&pb=`，不含薪資）。
+- `localStorage`：`de-elterngeld.state`（含 `schemaVersion: 1`）與 `de-elterngeld.language`，所有讀寫與 `JSON.parse` 皆包 `try/catch` 安全降級。
+- `offline.html`：由 `tools/offline.mjs` / `tools/prepare-preview.mjs` 重建，包含完整 `MIT License` 與 `v001`，保留意見箱連結與 `otherApps` 連結，斷網 `file://` 可完整運作。
+- 圖示：`tools/icons.mjs` 產製自製幾何雙條 PNG（180/192/512），列為自訂圖示來源。
 
-## 歷史版本
+## 已測項目與結果
 
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
+- `node tools/prepare-preview.mjs`：PASS（產出 `v001` 與 `offline.html`）
+- `node --test tools/verify.mjs`：PASS（20/20 測試通過，含 BEEG 計算、de/en 語系、18 語目錄名稱、離線單檔、SW、GoatCounter、孤兒控件）
+- `node ../webapp-kit/tools/stability-lint.mjs de-elterngeld --strict`：PASS（0 error, 0 warn）
+- `node ../webapp-kit/tools/stability-smoke.mjs de-elterngeld`：PASS（5/5 gates）
+- 無頭瀏覽器完整互動驗證（`1280x800` + `390x844` + `de` 語系 + 單親切換 + 重置 Undo + `localStorage` 重整還原 + `file://offline.html`）：PASS（0 錯誤、0 溢位、0 遮擋）
 
-## 正式站瀏覽統計
+## 發布、GitHub 與清單狀態
 
-- 使用 taione 的 GoatCounter，限定正式站 /de-elterngeld/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 de-elterngeld 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- 儲存庫：`https://github.com/peterkuo/de-elterngeld`（待建倉／推送／啟用 Pages／投遞 `webApps` 佇列）
+- 正式網址：`https://peterkuo.github.io/de-elterngeld/`
+- 實機待測項目：iOS Safari / Android Chrome 實機加入主畫面安裝與手動更新流程。

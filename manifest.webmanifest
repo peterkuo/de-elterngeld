@@ -1,6 +1,6 @@
 {
-  "name": "de-elterngeld",
-  "short_name": "de-elterngeld",
+  "name": "Elterngeld (DE)",
+  "short_name": "Elterngeld",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
