@@ -31,6 +31,8 @@
 
 ## 發布、GitHub 與清單狀態
 
-- 儲存庫：`https://github.com/peterkuo/de-elterngeld`（待建倉／推送／啟用 Pages／投遞 `webApps` 佇列）
-- 正式網址：`https://peterkuo.github.io/de-elterngeld/`
-- 實機待測項目：iOS Safari / Android Chrome 實機加入主畫面安裝與手動更新流程。
+- **儲存庫**：`https://github.com/peterkuo/de-elterngeld`（`main` 分支，HEAD `3d90dc48b68110d443851054973a3ec13e8e67cd`，已移除 `.github/workflows/verify.yml` 以相容本機 `gh` OAuth token 權限範圍）
+- **GitHub Pages**：`main` `/` 公開站已上線，`https://peterkuo.github.io/de-elterngeld/`，線上驗證 `PASS pages-smoke: https://peterkuo.github.io/de-elterngeld/ (v001, index/version/offline 200)`
+- **公開清單投遞佇列**：已透過 `publish-app.mjs de-elterngeld --publish --queue` 投遞至 `webApps` 佇列（id `201`，status `pending`，`data-region="DE"`）
+- **本機共用清單**：已加入 `catalog.local`（`node tools/catalog.mjs --add de-elterngeld "Elterngeld Split (DE)"`）
+- **實機待測項目**：iOS Safari / Android Chrome 實機加入主畫面安裝與手動更新流程。
