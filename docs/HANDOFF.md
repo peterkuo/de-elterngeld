@@ -36,3 +36,5 @@
 - **公開清單投遞佇列**：已透過 `publish-app.mjs de-elterngeld --publish --queue` 投遞至 `webApps` 佇列（id `201`，status `pending`，`data-region="DE"`）
 - **本機共用清單**：已加入 `catalog.local`（`node tools/catalog.mjs --add de-elterngeld "Elterngeld Split (DE)"`）
 - **實機待測項目**：iOS Safari / Android Chrome 實機加入主畫面安裝與手動更新流程。
+
+- 2026-12-27 (v002): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。

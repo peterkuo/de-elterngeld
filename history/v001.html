@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Elterngeld Basis vs Plus — Compare German Basiselterngeld (12+2) and ElterngeldPlus + Partnerschaftsbonus splits locally with zero data upload.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Elterngeld Basis vs. Plus (DE)">
+  <meta property="og:description" content="Compare German Basiselterngeld (12+2) and ElterngeldPlus + Partnerschaftsbonus combinations locally without uploading salaries.">
+  <title>Elterngeld</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #2c382f;
+  --soft: #5f6961;
+  --accent: #345747;
+  --accent-soft: #e6ede9;
+  --plus: #6b8e78;
+  --bonus: #a97c38;
+  --warn-bg: #f7efe0;
+  --warn-ink: #6d4c14;
+  --line: #dedcd2;
+  --btn-bg: #eae8df;
+  --radius: 12px;
+  --tap-min: 44px;
+  font: 100%/1.5 system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+/* Reserve top gap for standalone status bar / dynamic island clearance. */
+:root { --top-gap: 40px; }
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(40px, 6svh, 72px); }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 28px; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+
+main {
+  width: min(100%, 60rem);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.title-row strong {
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.region-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.version-line {
+  font-size: 0.82rem;
+  color: var(--ink);
+  user-select: text;
+}
+
+.by-taione {
+  color: var(--soft);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--radius);
+  min-height: var(--tap-min);
+  touch-action: manipulation;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  border: 0;
+  background: var(--btn-bg);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+button:active { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid #246454; outline-offset: 2px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-subtle {
+  background: var(--btn-bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.metric-primary {
+  background: var(--accent-soft);
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+
+.metric output {
+  font-size: clamp(1.25rem, 3.2vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.delta {
+  font-size: 0.8rem;
+  color: var(--soft);
+  min-height: 1.2em;
+}
+
+.delta.is-pos { color: #24573d; font-weight: 600; }
+.delta.is-neg { color: #7e4b20; }
+
+.rates-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.rate-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.86rem;
+}
+
+.rate-chip span { color: var(--soft); }
+
+.timeline-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+}
+
+.budget-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.budget-pill.is-over {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.timeline-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.tl-label {
+  font-size: 0.8rem;
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-track {
+  display: flex;
+  height: 18px;
+  background: var(--bg);
+  border-radius: 6px;
+  overflow: hidden;
+  gap: 2px;
+}
+
+.tl-seg {
+  height: 100%;
+  min-width: 4px;
+}
+
+.tl-seg.basis { background: var(--accent); }
+.tl-seg.plus { background: var(--plus); }
+.tl-seg.bonus { background: var(--bonus); }
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--soft);
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.swatch-basis { background: var(--accent); }
+.swatch-plus { background: var(--plus); }
+.swatch-bonus { background: var(--bonus); }
+
+.warnings {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.warnings[hidden] { display: none; }
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.segmented {
+  display: flex;
+  gap: 4px;
+  background: var(--bg);
+  padding: 3px;
+  border-radius: 12px;
+  flex-wrap: wrap;
+}
+
+.seg-btn {
+  background: transparent;
+  padding: 6px 10px;
+  min-height: 38px;
+  font-size: 0.84rem;
+  flex: 1 0 auto;
+}
+
+.seg-btn.is-active {
+  background: var(--surface);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #0001;
+}
+
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.preset-btn {
+  font-size: 0.84rem;
+  padding: 8px;
+  line-height: 1.25;
+}
+
+.preset-btn.is-active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.split-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.parent-block {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.stepper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg);
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+
+.stepper span {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.stepper-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper-ctrl output {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 700;
+}
+
+.step-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.bonus-row {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bonus-label {
+  font-size: 0.86rem;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.income-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.parent-income {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+}
+
+.field span { color: var(--soft); }
+
+.field input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 8px 10px;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dialog & footer */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop { background: #262d294d; }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+dialog p { margin-top: 0.25rem; }
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; font-size: 0.92rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn-bg); overflow-wrap: anywhere; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.94rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.94rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--soft); }
+#pastVersions a, #allVersions {
+  display: flex; align-items: center; justify-content: center;
+  font: inherit; color: inherit; background: var(--btn-bg);
+  text-decoration: none; padding: 8px 12px; border-radius: 12px;
+  min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+#pastVersions a:active { opacity: 0.72; }
+
+/* Top-Layer Toast (R098) */
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.92rem;
+  max-width: min(92vw, 28rem);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px #0003;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { opacity: 1; pointer-events: auto; }
+#toastUndo {
+  background: #ffffff26;
+  color: #fff;
+  min-height: 36px;
+  min-width: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+#toastUndo[hidden] { display: none; }
+
+@media (max-width: 780px) {
+  .workspace-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .metrics-grid { grid-template-columns: 1fr; }
+  .preset-row { grid-template-columns: 1fr; }
+  .stepper-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong data-text="appTitle">Elterngeld</strong>
+          <span class="region-tag" data-text="regionBadge">Germany · BEEG</span>
+        </div>
+        <small class="version-line" dir="ltr"><span id="version"></span> · Beta <span class="by-taione">by TaiOne</span></small>
+      </div>
+      <div class="header-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-labelledby="resultsHeading">
+      <div class="section-head">
+        <h2 id="resultsHeading" data-text="resultsHeading">Comparison vs. Pure Basis</h2>
+        <div class="action-group">
+          <button id="shareBtn" type="button" class="btn-primary" data-text="sharePlan">Share split</button>
+          <button id="reset" type="button" class="btn-subtle" data-text="clear">Reset</button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric metric-primary">
+          <span class="metric-label" data-text="metricElterngeld">Total Elterngeld</span>
+          <output id="outElterngeld" class="num" dir="ltr">0 €</output>
+          <small id="outElterngeldDelta" class="delta num" dir="ltr"></small>
+        </div>
+        <div class="metric">
+          <span class="metric-label" data-text="metricHousehold">Elterngeld + Part-time</span>
+          <output id="outHousehold" class="num" dir="ltr">0 €</output>
+          <small id="outHouseholdDelta" class="delta num" dir="ltr"></small>
+        </div>
+        <div class="metric">
+          <span class="metric-label" data-text="metricDuration">Coverage Span</span>
+          <output id="outDuration" class="num" dir="ltr">0</output>
+          <small id="outDurationDelta" class="delta num" dir="ltr"></small>
+        </div>
+      </div>
+
+      <div class="rates-row">
+        <div class="rate-chip">
+          <span data-text="rateDetailA">Parent A rates</span>
+          <strong id="rateA" class="num" dir="ltr"></strong>
+        </div>
+        <div id="rateBWrap" class="rate-chip">
+          <span data-text="rateDetailB">Parent B rates</span>
+          <strong id="rateB" class="num" dir="ltr"></strong>
+        </div>
+      </div>
+
+      <div class="timeline-box">
+        <div class="timeline-head">
+          <span data-text="timelineHeading">Timeline Preview</span>
+          <span id="budgetStatus" class="budget-pill num"></span>
+        </div>
+        <div id="timelineChart" class="timeline-chart" aria-live="polite"></div>
+        <div class="legend">
+          <span class="leg-item"><i class="swatch swatch-basis"></i><span data-text="legendBasis">Basis</span></span>
+          <span class="leg-item"><i class="swatch swatch-plus"></i><span data-text="legendPlus">ElterngeldPlus</span></span>
+          <span class="leg-item"><i class="swatch swatch-bonus"></i><span data-text="legendBonus">Partnerschaftsbonus</span></span>
+        </div>
+      </div>
+
+      <div id="warningsBox" class="warnings" hidden></div>
+      <p class="disclaimer" data-text="disclaimer"></p>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="card" aria-labelledby="presetsHeading">
+        <div class="section-head">
+          <h2 id="presetsHeading" data-text="presetsHeading">Split Strategy</h2>
+          <div class="segmented" role="group" aria-label="Family mode">
+            <button id="modeCouple" type="button" class="seg-btn is-active" aria-pressed="true" data-text="modeCouple">Couple (12+2)</button>
+            <button id="modeSingle" type="button" class="seg-btn" aria-pressed="false" data-text="modeSingle">Single parent (14)</button>
+          </div>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Presets">
+          <button id="presetBasis" type="button" class="preset-btn" data-text="presetBasis">Classic Basis (12+2)</button>
+          <button id="presetMix" type="button" class="preset-btn is-active" data-text="presetMix">Mix Basis + Plus</button>
+          <button id="presetMaxPlus" type="button" class="preset-btn" data-text="presetMaxPlus">Max Plus + Bonus</button>
+        </div>
+
+        <div class="split-list">
+          <div class="parent-block">
+            <h3 data-text="parentA">Parent A</h3>
+            <div class="stepper-grid">
+              <div class="stepper">
+                <span data-text="basisMonths">Basis</span>
+                <div class="stepper-ctrl">
+                  <button id="aBasisDec" type="button" class="step-btn" aria-label="Decrease Parent A Basis">−</button>
+                  <output id="aBasisVal" class="num" dir="ltr">6</output>
+                  <button id="aBasisInc" type="button" class="step-btn" aria-label="Increase Parent A Basis">+</button>
+                </div>
+              </div>
+              <div class="stepper">
+                <span data-text="plusMonths">Plus</span>
+                <div class="stepper-ctrl">
+                  <button id="aPlusDec" type="button" class="step-btn" aria-label="Decrease Parent A Plus">−</button>
+                  <output id="aPlusVal" class="num" dir="ltr">12</output>
+                  <button id="aPlusInc" type="button" class="step-btn" aria-label="Increase Parent A Plus">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="splitBBlock" class="parent-block">
+            <h3 data-text="parentB">Parent B</h3>
+            <div class="stepper-grid">
+              <div class="stepper">
+                <span data-text="basisMonths">Basis</span>
+                <div class="stepper-ctrl">
+                  <button id="bBasisDec" type="button" class="step-btn" aria-label="Decrease Parent B Basis">−</button>
+                  <output id="bBasisVal" class="num" dir="ltr">2</output>
+                  <button id="bBasisInc" type="button" class="step-btn" aria-label="Increase Parent B Basis">+</button>
+                </div>
+              </div>
+              <div class="stepper">
+                <span data-text="plusMonths">Plus</span>
+                <div class="stepper-ctrl">
+                  <button id="bPlusDec" type="button" class="step-btn" aria-label="Decrease Parent B Plus">−</button>
+                  <output id="bPlusVal" class="num" dir="ltr">0</output>
+                  <button id="bPlusInc" type="button" class="step-btn" aria-label="Increase Parent B Plus">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="bonusBlock" class="bonus-row">
+            <span class="bonus-label" data-text="bonusLabel">Partnerschaftsbonus (24–32 h/wk both)</span>
+            <div class="segmented" role="group" aria-label="Partnerschaftsbonus">
+              <button id="bonus0" type="button" class="seg-btn is-active" aria-pressed="true" data-text="bonusNone">0 mo</button>
+              <button id="bonus2" type="button" class="seg-btn" aria-pressed="false" data-text="bonus2">+2 mo each</button>
+              <button id="bonus3" type="button" class="seg-btn" aria-pressed="false" data-text="bonus3">+3 mo each</button>
+              <button id="bonus4" type="button" class="seg-btn" aria-pressed="false" data-text="bonus4">+4 mo each</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="incomeHeading">
+        <div class="section-head">
+          <h2 id="incomeHeading" data-text="incomeHeading">Monthly Net Income</h2>
+          <button id="sampleBtn" type="button" class="btn-subtle" data-text="loadExample">Sample</button>
+        </div>
+
+        <div class="income-grid">
+          <div class="parent-income">
+            <h3 data-text="parentA">Parent A</h3>
+            <label class="field">
+              <span data-text="preNet">Before birth (€/mo)</span>
+              <input id="aPre" type="number" inputmode="decimal" min="0" max="20000" step="50" value="2400">
+            </label>
+            <label class="field">
+              <span data-text="partNet">Part-time in Plus (€/mo)</span>
+              <input id="aPart" type="number" inputmode="decimal" min="0" max="20000" step="50" value="1100">
+            </label>
+          </div>
+
+          <div id="incomeBBlock" class="parent-income">
+            <h3 data-text="parentB">Parent B</h3>
+            <label class="field">
+              <span data-text="preNet">Before birth (€/mo)</span>
+              <input id="bPre" type="number" inputmode="decimal" min="0" max="20000" step="50" value="2800">
+            </label>
+            <label class="field">
+              <span data-text="partNet">Part-time in Plus (€/mo)</span>
+              <input id="bPart" type="number" inputmode="decimal" min="0" max="20000" step="50" value="1400">
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <p data-text="helpIntro"></p>
+    <h3 data-text="helpFormulaTitle"></h3>
+    <p data-text="helpFormulaBody"></p>
+    <h3 data-text="helpShareTitle"></h3>
+    <p data-text="helpShareBody"></p>
+    <p class="disclaimer" data-text="disclaimer"></p>
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore more tools by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=de-elterngeld&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button id="toastUndo" type="button" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// Region-locked (DE) Beta app: native German (de) + English (en).
+// All other browser languages safely fall back to English.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "Elterngeld",
+    "appSubtitle": "Basis vs. Plus Split Optimizer",
+    "regionBadge": "Germany · BEEG",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "clear": "Reset",
+    "modeCouple": "Couple (12+2)",
+    "modeSingle": "Single parent (14)",
+    "incomeHeading": "Monthly Net Income",
+    "parentA": "Parent A",
+    "parentB": "Parent B",
+    "preNet": "Before birth (€/mo)",
+    "partNet": "Part-time in Plus (€/mo)",
+    "presetsHeading": "Split Strategy",
+    "presetBasis": "Classic Basis (12+2)",
+    "presetMix": "Mix Basis + Plus",
+    "presetMaxPlus": "Max Plus + Bonus",
+    "presetCustom": "Custom",
+    "basisMonths": "Basis",
+    "plusMonths": "Plus",
+    "bonusLabel": "Partnerschaftsbonus (24–32 h/wk both)",
+    "bonusNone": "0 mo",
+    "bonus2": "+2 mo each",
+    "bonus3": "+3 mo each",
+    "bonus4": "+4 mo each",
+    "resultsHeading": "Comparison vs. Pure Basis",
+    "metricElterngeld": "Total Elterngeld",
+    "metricHousehold": "Elterngeld + Part-time",
+    "metricDuration": "Coverage Span",
+    "monthsUnit": "mo",
+    "vsBasis": "vs. pure Basis",
+    "rateDetailA": "Parent A rates",
+    "rateDetailB": "Parent B rates",
+    "basisRate": "Basis",
+    "plusRate": "Plus (part-time)",
+    "timelineHeading": "Timeline Preview",
+    "legendBasis": "Basis",
+    "legendPlus": "ElterngeldPlus",
+    "legendBonus": "Partnerschaftsbonus",
+    "budgetOk": "{used} / {max} Basis-equivalents used",
+    "budgetOver": "{used} / {max} Basis-equivalents — exceeds statutory cap",
+    "singleParentOver12": "In a couple, one parent can take at most 12 Basis-equivalents.",
+    "parallelBasisNote": "Note: Since April 2024, both parents may draw Basiselterngeld simultaneously for at most 1 month in months 1–12 (exceptions: multiples/preterm).",
+    "unlock14Hint": "Tip: Give both parents at least 2 Basis-equivalent months to unlock 14 months total.",
+    "sharePlan": "Share split",
+    "loadExample": "Sample",
+    "shareCopied": "Split summary copied to clipboard",
+    "resetDone": "Reset to sample scenario",
+    "undo": "Undo",
+    "undoApplied": "Restored previous plan",
+    "disclaimer": "Local estimate only (BEEG 2025/2026: €2,770 net cap, Basis €300–€1,800, Plus €150–€900, €175,000 taxable income cap, max 1 parallel Basis month). No data leaves your device. Not legal or tax advice.",
+    "helpIntro": "Compare German Basiselterngeld (12+2 months) with ElterngeldPlus and Partnerschaftsbonus combinations locally on your device. No salaries or plans are ever uploaded.",
+    "helpFormulaTitle": "How BEEG calculation works",
+    "helpFormulaBody": "Up to €2,770 pre-birth net is replaced at 65%–100% (67% for €1,000–€1,200, 65% from €1,240). One Basis month equals two ElterngeldPlus months. Working part-time during ElterngeldPlus replaces the income difference up to half of your full Basis amount—often doubling total payout per Basis-equivalent month.",
+    "helpShareTitle": "Privacy & sharing",
+    "helpShareBody": "All calculations run offline in your browser. The Share button copies a non-identifying summary and split structure without embedding your salary inputs in the URL.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "otherApps": "Explore more tools by TaiOne ↗",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "storageError": "Saved settings could not be read. Restored defaults."
+  },
+  "de": {
+    "name": "Deutsch",
+    "appTitle": "Elterngeld",
+    "appSubtitle": "Basis vs. Plus Rechner",
+    "regionBadge": "Deutschland · BEEG",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe",
+    "close": "Schließen",
+    "clear": "Zurücksetzen",
+    "modeCouple": "Paar (12+2)",
+    "modeSingle": "Alleinerziehend (14)",
+    "incomeHeading": "Monatliches Nettoeinkommen",
+    "parentA": "Elternteil A",
+    "parentB": "Elternteil B",
+    "preNet": "Vor Geburt (€/Mon.)",
+    "partNet": "Teilzeit in Plus (€/Mon.)",
+    "presetsHeading": "Aufteilung",
+    "presetBasis": "Klassisch Basis (12+2)",
+    "presetMix": "Mix Basis + Plus",
+    "presetMaxPlus": "Max Plus + Bonus",
+    "presetCustom": "Eigener Plan",
+    "basisMonths": "Basis",
+    "plusMonths": "Plus",
+    "bonusLabel": "Partnerschaftsbonus (beide 24–32 Std./Wo.)",
+    "bonusNone": "0 Mon.",
+    "bonus2": "+2 Mon. je",
+    "bonus3": "+3 Mon. je",
+    "bonus4": "+4 Mon. je",
+    "resultsHeading": "Vergleich zu reinem Basiselterngeld",
+    "metricElterngeld": "Elterngeld gesamt",
+    "metricHousehold": "Elterngeld + Teilzeit",
+    "metricDuration": "Bezugsdauer",
+    "monthsUnit": "Mon.",
+    "vsBasis": "vs. rein Basis",
+    "rateDetailA": "Sätze Elternteil A",
+    "rateDetailB": "Sätze Elternteil B",
+    "basisRate": "Basis",
+    "plusRate": "Plus (Teilzeit)",
+    "timelineHeading": "Zeitstrahl-Vorschau",
+    "legendBasis": "Basis",
+    "legendPlus": "ElterngeldPlus",
+    "legendBonus": "Partnerschaftsbonus",
+    "budgetOk": "{used} / {max} Basis-Monate verplant",
+    "budgetOver": "{used} / {max} Basis-Monate — gesetzliches Limit überschritten",
+    "singleParentOver12": "Bei Paaren kann ein Elternteil höchstens 12 Basis-Monate beziehen.",
+    "parallelBasisNote": "Hinweis: Seit April 2024 ist gleichzeitiges Basiselterngeld in den Lebensmonaten 1–12 maximal 1 Monat möglich (Ausnahme: Mehrlinge/Frühgeburt).",
+    "unlock14Hint": "Tipp: Ab 2 Basis-Monaten für den zweiten Elternteil stehen 14 Monate gesamt zu.",
+    "sharePlan": "Plan teilen",
+    "loadExample": "Beispiel",
+    "shareCopied": "Zusammenfassung in die Zwischenablage kopiert",
+    "resetDone": "Auf Beispielwerte zurückgesetzt",
+    "undo": "Rückgängig",
+    "undoApplied": "Vorherigen Plan wiederhergestellt",
+    "disclaimer": "Unverbindliche Modellrechnung nach BEEG (Stand 2025/2026: Bemessungsgrenze 2.770 € Netto, Basis 300–1.800 €, Plus 150–900 €, zvE-Grenze 175.000 €, max. 1 Monat Basis parallel). Alle Daten bleiben lokal. Keine Rechts- oder Steuerberatung.",
+    "helpIntro": "Vergleiche Basiselterngeld (12+2 Monate) mit ElterngeldPlus und Partnerschaftsbonus komplett lokal im Browser. Einkommen werden niemals hochgeladen.",
+    "helpFormulaTitle": "So rechnet das BEEG",
+    "helpFormulaBody": "Wegfallendes Netto vor Geburt wird bis 2.770 € mit 65 %–100 % ersetzt (67 % bei 1.000–1.200 €, 65 % ab 1.240 €). Ein Basismonat entspricht zwei ElterngeldPlus-Monaten. Bei Teilzeit im ElterngeldPlus wird die Einkommensdifferenz bis zur Hälfte des vollen Basisbetrags ersetzt.",
+    "helpShareTitle": "Datenschutz & Teilen",
+    "helpShareBody": "Alle Berechnungen laufen offline auf deinem Gerät. Beim Teilen werden nur Monatsaufteilung und Gesamtsummen übergeben – ohne Gehaltsangaben in der URL.",
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen",
+    "savePast": "Herunterladen",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "HTML für die Offline-Nutzung laden",
+    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
+    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
+    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
+    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "otherApps": "Weitere Tools von TaiOne entdecken ↗",
+    "feedback": "Problem melden / Vorschlag / Wunsch",
+    "checkUpdate": "Updates suchen und installieren",
+    "checking": "Suche läuft…",
+    "latest": "Die Version ist aktuell.",
+    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "storageError": "Gespeicherte Einstellungen konnten nicht gelesen werden. Standardwerte geladen."
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+/**
+ * Pure BEEG (Bundeselterngeld- und Elternzeitgesetz) calculation engine (2025/2026 rules).
+ * Zero DOM dependencies; runs identically in Browser, Offline HTML, and Node tests.
+ */
+const BEEG = Object.freeze({
+  NET_CAP: 2770,
+  BASIS_MIN: 300,
+  BASIS_MAX: 1800,
+  PLUS_MIN: 150,
+  PLUS_MAX: 900,
+  COUPLE_BASE_BUDGET: 12,
+  COUPLE_MAX_BUDGET: 14,
+  SINGLE_MAX_BUDGET: 14,
+  PARTNER_BONUS_OPTIONS: [0, 2, 3, 4],
+  ZVE_LIMIT: 175000,
+  PARALLEL_BASIS_LIMIT: 1
+});
+
+function clampNumber(val, min, max, fallback = min) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function clampInt(val, min, max, fallback = min) {
+  return Math.round(clampNumber(val, min, max, fallback));
+}
+
+/**
+ * § 2 Abs. 2 BEEG replacement rate based on pre-birth Elterngeld-Netto.
+ * - < 1,000 €: 67% + 0.1 pp per 2 € below 1,000 €, capped at 100%
+ * - 1,000 – 1,200 €: 67%
+ * - 1,200 – 1,240 €: 67% − 0.1 pp per 2 € above 1,200 € (down to 65%)
+ * - >= 1,240 €: 65%
+ */
+function replacementRate(preNet) {
+  const net = Math.max(0, Number(preNet) || 0);
+  if (net < 1000) {
+    return Math.min(1, 0.67 + (1000 - net) / 2000);
+  }
+  if (net <= 1200) {
+    return 0.67;
+  }
+  if (net < 1240) {
+    return 0.67 - (net - 1200) / 2000;
+  }
+  return 0.65;
+}
+
+/**
+ * Compute monthly Basiselterngeld and ElterngeldPlus for one parent.
+ */
+function computeParentRates(preNetInput, partTimeNetInput) {
+  const preNet = clampNumber(preNetInput, 0, 20000, 0);
+  const partTimeNet = clampNumber(partTimeNetInput, 0, 20000, 0);
+  const rate = replacementRate(preNet);
+  const cappedPre = Math.min(preNet, BEEG.NET_CAP);
+
+  // Full Basiselterngeld without post-birth earnings
+  const basisFull = clampNumber(cappedPre * rate, BEEG.BASIS_MIN, BEEG.BASIS_MAX, BEEG.BASIS_MIN);
+  const plusCap = basisFull / 2;
+
+  // Basiselterngeld during part-time (if someone claims Basis while working part-time <= 32h)
+  const diff = Math.max(0, cappedPre - partTimeNet);
+  const basisWithPartTime = partTimeNet > 0
+    ? clampNumber(diff * rate, BEEG.BASIS_MIN, BEEG.BASIS_MAX, BEEG.BASIS_MIN)
+    : basisFull;
+
+  // ElterngeldPlus without vs with part-time (§ 4a Abs. 2 BEEG Deckelungsbetrag = half of full Basis)
+  const plusNoWork = plusCap;
+  const plusWithPartTime = partTimeNet > 0
+    ? Math.min(plusCap, clampNumber(diff * rate, BEEG.PLUS_MIN, BEEG.PLUS_MAX, BEEG.PLUS_MIN))
+    : plusNoWork;
+
+  return {
+    preNet,
+    partTimeNet,
+    rate,
+    basisFull,
+    basisWithPartTime,
+    plusNoWork,
+    plusWithPartTime
+  };
+}
+
+/**
+ * Evaluate a split plan and compare it against a pure Basis (12+2 or 14) baseline.
+ */
+function evaluatePlan(rawInput) {
+  const mode = rawInput?.mode === 'single' ? 'single' : 'couple';
+  const isSingle = mode === 'single';
+
+  const aPre = clampNumber(rawInput?.aPre, 0, 20000, 2400);
+  const aPart = clampNumber(rawInput?.aPart, 0, 20000, 1100);
+  const bPre = isSingle ? 0 : clampNumber(rawInput?.bPre, 0, 20000, 2800);
+  const bPart = isSingle ? 0 : clampNumber(rawInput?.bPart, 0, 20000, 1400);
+
+  const aBasis = clampInt(rawInput?.aBasis, 0, 14, 6);
+  const aPlus = clampInt(rawInput?.aPlus, 0, 28, 12);
+  const bBasis = isSingle ? 0 : clampInt(rawInput?.bBasis, 0, 14, 2);
+  const bPlus = isSingle ? 0 : clampInt(rawInput?.bPlus, 0, 28, 0);
+  const partnerBonus = isSingle
+    ? 0
+    : (BEEG.PARTNER_BONUS_OPTIONS.includes(Number(rawInput?.partnerBonus)) ? Number(rawInput.partnerBonus) : 0);
+
+  const aRates = computeParentRates(aPre, aPart);
+  const bRates = computeParentRates(bPre, bPart);
+
+  const aEquiv = aBasis + aPlus / 2;
+  const bEquiv = isSingle ? 0 : (bBasis + bPlus / 2);
+  const totalBasisEquiv = aEquiv + bEquiv;
+
+  // In couple mode, 14 Basis-equivalents are unlocked once both parents claim >= 2 Basis-equivalents
+  // (assuming income reduction in at least 2 months, standard BEEG § 4 Abs. 4).
+  const bothQualified = !isSingle && aEquiv >= 2 && bEquiv >= 2;
+  const allowedBaseBudget = isSingle
+    ? BEEG.SINGLE_MAX_BUDGET
+    : (bothQualified ? BEEG.COUPLE_MAX_BUDGET : BEEG.COUPLE_BASE_BUDGET);
+
+  const overBudget = totalBasisEquiv > allowedBaseBudget + 1e-9;
+  const singleParentOver12 = !isSingle && (aEquiv > 12 + 1e-9 || bEquiv > 12 + 1e-9);
+  const parallelBasisWarning = !isSingle && aBasis > 0 && bBasis > 0 && Math.min(aBasis, bBasis) > 1;
+  const bothTakeBasis = !isSingle && aBasis > 0 && bBasis > 0;
+
+  // Plan Elterngeld totals: Basis months assume full care (0 part-time); Plus & Bonus months use part-time income
+  const aElterngeld = aBasis * aRates.basisFull + (aPlus + partnerBonus) * aRates.plusWithPartTime;
+  const bElterngeld = isSingle ? 0 : (bBasis * bRates.basisFull + (bPlus + partnerBonus) * bRates.plusWithPartTime);
+  const totalElterngeld = aElterngeld + bElterngeld;
+
+  const aPartIncomeTotal = (aPlus + partnerBonus) * aRates.partTimeNet;
+  const bPartIncomeTotal = isSingle ? 0 : ((bPlus + partnerBonus) * bRates.partTimeNet);
+  const totalPartTimeIncome = aPartIncomeTotal + bPartIncomeTotal;
+  const totalHousehold = totalElterngeld + totalPartTimeIncome;
+
+  const aCalendarMonths = aBasis + aPlus + partnerBonus;
+  const bCalendarMonths = isSingle ? 0 : (bBasis + bPlus + partnerBonus);
+  // Estimate timeline span: Basis months mostly sequential (except up to 1 parallel month) + Plus/Bonus can overlap
+  const sequentialBasis = isSingle ? aBasis : Math.max(aBasis, aBasis + bBasis - 1);
+  const maxParentSpan = Math.max(aCalendarMonths, bCalendarMonths);
+  const timelineMonths = Math.max(maxParentSpan, sequentialBasis + Math.max(aPlus, bPlus) + partnerBonus);
+  const totalClaimMonths = aCalendarMonths + bCalendarMonths;
+
+  // Baseline comparison: Pure Basis (Couple: 12 A + 2 B = 14 months; Single: 14 A months), no part-time
+  const baseABasis = isSingle ? 14 : 12;
+  const baseBBasis = isSingle ? 0 : 2;
+  const baselineElterngeld = baseABasis * aRates.basisFull + baseBBasis * bRates.basisFull;
+  const baselineMonths = baseABasis + baseBBasis;
+
+  return {
+    mode,
+    a: {
+      ...aRates,
+      basisMonths: aBasis,
+      plusMonths: aPlus,
+      bonusMonths: partnerBonus,
+      equivMonths: aEquiv,
+      elterngeldTotal: aElterngeld,
+      partTimeTotal: aPartIncomeTotal,
+      calendarMonths: aCalendarMonths
+    },
+    b: {
+      ...bRates,
+      basisMonths: bBasis,
+      plusMonths: bPlus,
+      bonusMonths: partnerBonus,
+      equivMonths: bEquiv,
+      elterngeldTotal: bElterngeld,
+      partTimeTotal: bPartIncomeTotal,
+      calendarMonths: bCalendarMonths
+    },
+    totals: {
+      elterngeld: totalElterngeld,
+      partTimeIncome: totalPartTimeIncome,
+      household: totalHousehold,
+      basisEquivUsed: totalBasisEquiv,
+      allowedBaseBudget,
+      partnerBonusEach: partnerBonus,
+      totalClaimMonths,
+      timelineMonths
+    },
+    baseline: {
+      aBasis: baseABasis,
+      bBasis: baseBBasis,
+      elterngeld: baselineElterngeld,
+      household: baselineElterngeld,
+      months: baselineMonths
+    },
+    delta: {
+      elterngeld: totalElterngeld - baselineElterngeld,
+      household: totalHousehold - baselineElterngeld,
+      months: timelineMonths - baselineMonths
+    },
+    checks: {
+      bothQualified,
+      overBudget,
+      singleParentOver12,
+      bothTakeBasis,
+      parallelBasisWarning
+    }
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { BEEG, replacementRate, computeParentRates, evaluatePlan };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const langStorageKey = 'de-elterngeld.language';
+const stateStorageKey = 'de-elterngeld.state';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastMsg = el('toastMsg');
+const toastUndo = el('toastUndo');
+
+let toastTimer = 0;
+let pendingUndoSnapshot = null;
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  toast.classList.remove('show');
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+  toastUndo.hidden = true;
+}
+
+function showToast(message, options = {}) {
+  if (!toast || !toastMsg) return;
+  const durationMs = options.durationMs ?? (options.undo ? 4500 : 1800);
+  clearTimeout(toastTimer);
+  toastMsg.textContent = String(message ?? '');
+  pendingUndoSnapshot = options.undo || null;
+  toastUndo.hidden = !pendingUndoSnapshot;
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    pendingUndoSnapshot = null;
+    hideToast();
+  }, durationMs);
+}
+
+const DEFAULT_STATE = Object.freeze({
+  schemaVersion: 1,
+  mode: 'couple',
+  aPre: 2400,
+  aPart: 1100,
+  bPre: 2800,
+  bPart: 1400,
+  aBasis: 6,
+  aPlus: 12,
+  bBasis: 2,
+  bPlus: 0,
+  partnerBonus: 0
+});
+
+function sanitizeState(raw) {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_STATE };
+  const mode = raw.mode === 'single' ? 'single' : 'couple';
+  const num = (v, min, max, def) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def;
+  };
+  const int = (v, min, max, def) => Math.round(num(v, min, max, def));
+  const pb = [0, 2, 3, 4].includes(Number(raw.partnerBonus)) ? Number(raw.partnerBonus) : 0;
+  return {
+    schemaVersion: 1,
+    mode,
+    aPre: num(raw.aPre, 0, 20000, DEFAULT_STATE.aPre),
+    aPart: num(raw.aPart, 0, 20000, DEFAULT_STATE.aPart),
+    bPre: num(raw.bPre, 0, 20000, DEFAULT_STATE.bPre),
+    bPart: num(raw.bPart, 0, 20000, DEFAULT_STATE.bPart),
+    aBasis: int(raw.aBasis, 0, 14, DEFAULT_STATE.aBasis),
+    aPlus: int(raw.aPlus, 0, 28, DEFAULT_STATE.aPlus),
+    bBasis: mode === 'single' ? 0 : int(raw.bBasis, 0, 14, DEFAULT_STATE.bBasis),
+    bPlus: mode === 'single' ? 0 : int(raw.bPlus, 0, 28, DEFAULT_STATE.bPlus),
+    partnerBonus: mode === 'single' ? 0 : pb
+  };
+}
+
+function loadState() {
+  let state = { ...DEFAULT_STATE };
+  let corrupted = false;
+  try {
+    const saved = localStorage.getItem('archive:de-elterngeld:v001:' + stateStorageKey);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = sanitizeState(parsed);
+    }
+  } catch {
+    corrupted = true;
+    try { localStorage.removeItem('archive:de-elterngeld:v001:' + stateStorageKey); } catch {}
+  }
+  // Apply non-identifying split parameters from URL hash if present
+  if (location.hash && location.hash.length > 1) {
+    const params = new URLSearchParams(location.hash.slice(1));
+    if (params.has('mode') || params.has('ab') || params.has('ap')) {
+      state = sanitizeState({
+        ...state,
+        mode: params.get('mode') === 'single' ? 'single' : (params.get('mode') === 'couple' ? 'couple' : state.mode),
+        aBasis: params.has('ab') ? params.get('ab') : state.aBasis,
+        aPlus: params.has('ap') ? params.get('ap') : state.aPlus,
+        bBasis: params.has('bb') ? params.get('bb') : state.bBasis,
+        bPlus: params.has('bp') ? params.get('bp') : state.bPlus,
+        partnerBonus: params.has('pb') ? params.get('pb') : state.partnerBonus
+      });
+    }
+  }
+  return { state, corrupted };
+}
+
+function saveState(next) {
+  try {
+    localStorage.setItem('archive:de-elterngeld:v001:' + stateStorageKey, JSON.stringify(next));
+  } catch {}
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:de-elterngeld:v001:' + langStorageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function formatEur(val, lang) {
+  const num = Math.round(val);
+  return num.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US') + ' €';
+}
+
+function formatDeltaEur(val, lang, suffix) {
+  const rounded = Math.round(val);
+  if (rounded === 0) return '±0 € · ' + suffix;
+  const sign = rounded > 0 ? '+' : '−';
+  return sign + Math.abs(rounded).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US') + ' € · ' + suffix;
+}
+
+const loaded = loadState();
+let state = loaded.state;
+
+function syncInputsFromState() {
+  el('aPre').value = String(state.aPre);
+  el('aPart').value = String(state.aPart);
+  el('bPre').value = String(state.bPre);
+  el('bPart').value = String(state.bPart);
+}
+
+function renderTimeline(res, t) {
+  const chart = el('timelineChart');
+  chart.replaceChildren();
+  const maxSpan = Math.max(1, res.a.calendarMonths, res.b.calendarMonths, 14);
+
+  const buildRow = (label, person) => {
+    const row = document.createElement('div');
+    row.className = 'tl-row';
+    const lbl = document.createElement('span');
+    lbl.className = 'tl-label';
+    lbl.textContent = label;
+    const track = document.createElement('div');
+    track.className = 'tl-track';
+    const parts = [
+      ['basis', person.basisMonths],
+      ['plus', person.plusMonths],
+      ['bonus', person.bonusMonths]
+    ];
+    for (const [cls, count] of parts) {
+      if (count <= 0) continue;
+      const seg = document.createElement('div');
+      seg.className = 'tl-seg ' + cls;
+      seg.style.width = ((count / maxSpan) * 100).toFixed(2) + '%';
+      seg.title = String(count);
+      track.append(seg);
+    }
+    row.append(lbl, track);
+    return row;
+  };
+
+  chart.append(buildRow(t.parentA, res.a));
+  if (res.mode === 'couple') {
+    chart.append(buildRow(t.parentB, res.b));
+  }
+}
+
+function updatePresetHighlight() {
+  const isBasis = state.mode === 'couple'
+    ? (state.aBasis === 12 && state.aPlus === 0 && state.bBasis === 2 && state.bPlus === 0 && state.partnerBonus === 0)
+    : (state.aBasis === 14 && state.aPlus === 0 && state.partnerBonus === 0);
+  const isMix = state.mode === 'couple'
+    ? (state.aBasis === 6 && state.aPlus === 12 && state.bBasis === 2 && state.bPlus === 0 && state.partnerBonus === 0)
+    : (state.aBasis === 6 && state.aPlus === 16 && state.partnerBonus === 0);
+  const isMaxPlus = state.mode === 'couple'
+    ? (state.aBasis === 0 && state.aPlus === 20 && state.bBasis === 0 && state.bPlus === 8 && state.partnerBonus === 4)
+    : (state.aBasis === 0 && state.aPlus === 28 && state.partnerBonus === 0);
+
+  el('presetBasis').classList.toggle('is-active', isBasis);
+  el('presetMix').classList.toggle('is-active', isMix);
+  el('presetMaxPlus').classList.toggle('is-active', isMaxPlus);
+}
+
+function render() {
+  const lang = currentLang();
+  const t = messages[lang];
+  const res = evaluatePlan(state);
+  const isSingle = res.mode === 'single';
+
+  el('modeCouple').classList.toggle('is-active', !isSingle);
+  el('modeCouple').setAttribute('aria-pressed', String(!isSingle));
+  el('modeSingle').classList.toggle('is-active', isSingle);
+  el('modeSingle').setAttribute('aria-pressed', String(isSingle));
+
+  el('splitBBlock').hidden = isSingle;
+  el('incomeBBlock').hidden = isSingle;
+  el('bonusBlock').hidden = isSingle;
+  el('rateBWrap').hidden = isSingle;
+
+  el('aBasisVal').textContent = String(res.a.basisMonths);
+  el('aPlusVal').textContent = String(res.a.plusMonths);
+  el('bBasisVal').textContent = String(res.b.basisMonths);
+  el('bPlusVal').textContent = String(res.b.plusMonths);
+
+  for (const [b, btn] of Object.entries({ 0: el('bonus0'), 2: el('bonus2'), 3: el('bonus3'), 4: el('bonus4') })) {
+    const active = state.partnerBonus === Number(b);
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  }
+
+  updatePresetHighlight();
+
+  el('outElterngeld').textContent = formatEur(res.totals.elterngeld, lang);
+  el('outHousehold').textContent = formatEur(res.totals.household, lang);
+  el('outDuration').textContent = res.totals.timelineMonths + ' ' + t.monthsUnit;
+
+  const dEl = el('outElterngeldDelta');
+  dEl.textContent = formatDeltaEur(res.delta.elterngeld, lang, t.vsBasis);
+  dEl.className = 'delta num ' + (res.delta.elterngeld > 1 ? 'is-pos' : res.delta.elterngeld < -1 ? 'is-neg' : '');
+
+  const dHh = el('outHouseholdDelta');
+  dHh.textContent = formatDeltaEur(res.delta.household, lang, t.vsBasis);
+  dHh.className = 'delta num ' + (res.delta.household > 1 ? 'is-pos' : res.delta.household < -1 ? 'is-neg' : '');
+
+  const dDur = res.delta.months;
+  el('outDurationDelta').textContent = (dDur > 0 ? '+' : dDur < 0 ? '−' : '±') + Math.abs(dDur) + ' ' + t.monthsUnit + ' · ' + t.vsBasis;
+  el('outDurationDelta').className = 'delta num ' + (dDur > 0 ? 'is-pos' : '');
+
+  el('rateA').textContent = `${t.basisRate} ${formatEur(res.a.basisFull, lang)} · ${t.plusRate} ${formatEur(res.a.plusWithPartTime, lang)}`;
+  el('rateB').textContent = `${t.basisRate} ${formatEur(res.b.basisFull, lang)} · ${t.plusRate} ${formatEur(res.b.plusWithPartTime, lang)}`;
+
+  const budgetPill = el('budgetStatus');
+  const usedStr = Number.isInteger(res.totals.basisEquivUsed)
+    ? String(res.totals.basisEquivUsed)
+    : res.totals.basisEquivUsed.toFixed(1);
+  budgetPill.textContent = (res.checks.overBudget ? t.budgetOver : t.budgetOk)
+    .replace('{used}', usedStr)
+    .replace('{max}', String(res.totals.allowedBaseBudget));
+  budgetPill.classList.toggle('is-over', res.checks.overBudget);
+
+  renderTimeline(res, t);
+
+  const notes = [];
+  if (res.checks.singleParentOver12) notes.push(t.singleParentOver12);
+  if (res.checks.bothTakeBasis) notes.push(t.parallelBasisNote);
+  if (!isSingle && !res.checks.bothQualified) notes.push(t.unlock14Hint);
+
+  const warnBox = el('warningsBox');
+  warnBox.replaceChildren();
+  warnBox.hidden = notes.length === 0;
+  for (const text of notes) {
+    const line = document.createElement('div');
+    line.textContent = text;
+    warnBox.append(line);
+  }
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.appTitle + ' · ' + t.appSubtitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'de-elterngeld', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  render();
+}
+
+function updateState(patch, syncInputs = false) {
+  state = sanitizeState({ ...state, ...patch });
+  saveState(state);
+  if (syncInputs) syncInputsFromState();
+  render();
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:de-elterngeld:v001:' + langStorageKey, choice);
+    else localStorage.removeItem('archive:de-elterngeld:v001:' + langStorageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+
+// Mode toggles
+el('modeCouple').onclick = () => updateState({ mode: 'couple', bBasis: state.bBasis || 2 });
+el('modeSingle').onclick = () => updateState({ mode: 'single' });
+
+// Presets
+el('presetBasis').onclick = () => updateState(
+  state.mode === 'single'
+    ? { aBasis: 14, aPlus: 0, partnerBonus: 0 }
+    : { aBasis: 12, aPlus: 0, bBasis: 2, bPlus: 0, partnerBonus: 0 }
+);
+el('presetMix').onclick = () => updateState(
+  state.mode === 'single'
+    ? { aBasis: 6, aPlus: 16, partnerBonus: 0 }
+    : { aBasis: 6, aPlus: 12, bBasis: 2, bPlus: 0, partnerBonus: 0 }
+);
+el('presetMaxPlus').onclick = () => updateState(
+  state.mode === 'single'
+    ? { aBasis: 0, aPlus: 28, partnerBonus: 0 }
+    : { aBasis: 0, aPlus: 20, bBasis: 0, bPlus: 8, partnerBonus: 4 }
+);
+
+// Steppers
+const wireStepper = (decId, incId, key, min, max, step = 1) => {
+  el(decId).onclick = () => updateState({ [key]: Math.max(min, state[key] - step) });
+  el(incId).onclick = () => updateState({ [key]: Math.min(max, state[key] + step) });
+};
+wireStepper('aBasisDec', 'aBasisInc', 'aBasis', 0, 14, 1);
+wireStepper('aPlusDec', 'aPlusInc', 'aPlus', 0, 28, 1);
+wireStepper('bBasisDec', 'bBasisInc', 'bBasis', 0, 14, 1);
+wireStepper('bPlusDec', 'bPlusInc', 'bPlus', 0, 28, 1);
+
+el('bonus0').onclick = () => updateState({ partnerBonus: 0 });
+el('bonus2').onclick = () => updateState({ partnerBonus: 2 });
+el('bonus3').onclick = () => updateState({ partnerBonus: 3 });
+el('bonus4').onclick = () => updateState({ partnerBonus: 4 });
+
+// Income inputs
+for (const key of ['aPre', 'aPart', 'bPre', 'bPart']) {
+  el(key).addEventListener('input', event => {
+    const raw = event.target.value.trim();
+    if (raw === '') {
+      updateState({ [key]: 0 });
+      return;
+    }
+    const num = Number(raw);
+    if (Number.isFinite(num) && num >= 0) {
+      updateState({ [key]: Math.min(20000, num) });
+    }
+  });
+  el(key).addEventListener('blur', () => {
+    el(key).value = String(state[key]);
+  });
+}
+
+// Sample & Reset with Undo (R099)
+el('sampleBtn').onclick = () => {
+  const prev = { ...state };
+  updateState({ ...DEFAULT_STATE }, true);
+  showToast(messages[currentLang()].resetDone, {
+    undo: prev
+  });
+};
+
+el('reset').onclick = () => {
+  const prev = { ...state };
+  updateState({ ...DEFAULT_STATE }, true);
+  showToast(messages[currentLang()].resetDone, {
+    undo: prev
+  });
+};
+
+toastUndo.onclick = () => {
+  if (!pendingUndoSnapshot) return;
+  const restored = pendingUndoSnapshot;
+  pendingUndoSnapshot = null;
+  hideToast();
+  updateState(restored, true);
+  showToast(messages[currentLang()].undoApplied);
+};
+
+// Share split (R053 + R102: readable summary + privacy-safe split hash without salary amounts)
+el('shareBtn').onclick = async () => {
+  const lang = currentLang();
+  const t = messages[lang];
+  const res = evaluatePlan(state);
+  const hashParams = new URLSearchParams({
+    mode: state.mode,
+    ab: String(state.aBasis),
+    ap: String(state.aPlus),
+    bb: String(state.bBasis),
+    bp: String(state.bPlus),
+    pb: String(state.partnerBonus)
+  });
+  const baseUrl = location.protocol === 'file:'
+    ? 'https://peterkuo.github.io/de-elterngeld/'
+    : location.origin + location.pathname;
+  const shareUrl = baseUrl + '#' + hashParams.toString();
+  const summary = `${t.appTitle} (${t.regionBadge}): ${formatEur(res.totals.elterngeld, lang)} · ${res.totals.timelineMonths} ${t.monthsUnit} (${formatDeltaEur(res.delta.elterngeld, lang, t.vsBasis)})`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: t.appTitle, text: summary, url: shareUrl });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  const clipText = summary + '\n' + shareUrl;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(clipText);
+      showToast(t.shareCopied);
+      return;
+    }
+  } catch {}
+  showToast(summary);
+};
+
+// Global error safety fallback
+window.addEventListener('error', () => {
+  try { showToast(messages[currentLang()].storageError, { durationMs: 3200 }); } catch {}
+});
+window.addEventListener('unhandledrejection', () => {
+  try { showToast(messages[currentLang()].storageError, { durationMs: 3200 }); } catch {}
+});
+
+syncInputsFromState();
+translate();
+if (loaded.corrupted) {
+  showToast(messages[currentLang()].storageError, { durationMs: 3200 });
+}
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'de-elterngeld-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
