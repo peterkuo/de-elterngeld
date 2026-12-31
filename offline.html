@@ -10,7 +10,7 @@
   <meta property="og:title" content="Elterngeld Basis &amp; Plus Rechner Deutschland (2026)">
   <meta property="og:description" content="Offline calculator for German Basiselterngeld and ElterngeldPlus (2026 BEEG) with €175,000 zvE cap, 65%–100% rate, and Geschwisterbonus.">
   <title>Elterngeld Basis &amp; Plus Rechner Deutschland (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-PfJ1XgUCofgp82hf0elAfyEt8RXavBHmavJ1Ftj0+tE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-0wdCehgjGdzmnnXW3ZHSaJ4eNYG2jO4xzWQL5z0/TEE=' 'sha256-9yHN6bZ2KBJpJ8UM86ZjP5JcWpOAR9kAj29D0nv6RIc=' 'sha256-daZfB+wMerut312sKyrf3E0Kiy+iq9sVmvIXCmSF/W8='; style-src 'sha256-lxukCaiqsaaZgjir75HGygt+DVcsxzSbvCAdxYGzz6g='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-9x4oKBE2QgU6Hc0zGTASeeNVUEvkPL1JQra5dXMuoKE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-0wdCehgjGdzmnnXW3ZHSaJ4eNYG2jO4xzWQL5z0/TEE=' 'sha256-9yHN6bZ2KBJpJ8UM86ZjP5JcWpOAR9kAj29D0nv6RIc=' 'sha256-X553r5ywUj8ZFNZWRSi3arfbiybMP4rAsKuQbqFMWB8='; style-src 'sha256-lxukCaiqsaaZgjir75HGygt+DVcsxzSbvCAdxYGzz6g='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -626,9 +626,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <p data-text="fixedVersion"></p>
-  </dialog>
+    <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
+</dialog>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -722,7 +723,8 @@ const messages = {
     clearCorruptOnly: 'Nur Speicher löschen',
     resetInputsToo: 'Speicher & Felder zurücksetzen',
     clearFailedNotice: 'Browser-Speicher konnte nicht gelöscht werden.',
-    retryClear: 'Erneut versuchen'
+    retryClear: 'Erneut versuchen',
+    shareApp: "Diese App teilen"
   },
   en: {
     title: 'Germany Elterngeld Basis & Plus Calculator (2026)',
@@ -812,7 +814,8 @@ const messages = {
     clearCorruptOnly: 'Clear storage only',
     resetInputsToo: 'Clear & reset inputs',
     clearFailedNotice: 'Unable to clear browser storage.',
-    retryClear: 'Retry'
+    retryClear: 'Retry',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '德國育兒津貼 Elterngeld 2026 試算',
@@ -902,7 +905,8 @@ const messages = {
     clearCorruptOnly: '僅清除儲存資料',
     resetInputsToo: '清除並重設欄位',
     clearFailedNotice: '無法清除瀏覽器儲存資料。',
-    retryClear: '重試'
+    retryClear: '重試',
+    shareApp: "分享這個 App"
   }
 };
 
@@ -8574,6 +8578,20 @@ function mountCalculatorWorkbench(config) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>

@@ -89,7 +89,8 @@ const messages = {
     clearCorruptOnly: 'Nur Speicher löschen',
     resetInputsToo: 'Speicher & Felder zurücksetzen',
     clearFailedNotice: 'Browser-Speicher konnte nicht gelöscht werden.',
-    retryClear: 'Erneut versuchen'
+    retryClear: 'Erneut versuchen',
+    shareApp: "Diese App teilen"
   },
   en: {
     title: 'Germany Elterngeld Basis & Plus Calculator (2026)',
@@ -179,7 +180,8 @@ const messages = {
     clearCorruptOnly: 'Clear storage only',
     resetInputsToo: 'Clear & reset inputs',
     clearFailedNotice: 'Unable to clear browser storage.',
-    retryClear: 'Retry'
+    retryClear: 'Retry',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '德國育兒津貼 Elterngeld 2026 試算',
@@ -269,7 +271,8 @@ const messages = {
     clearCorruptOnly: '僅清除儲存資料',
     resetInputsToo: '清除並重設欄位',
     clearFailedNotice: '無法清除瀏覽器儲存資料。',
-    retryClear: '重試'
+    retryClear: '重試',
+    shareApp: "分享這個 App"
   }
 };
 
