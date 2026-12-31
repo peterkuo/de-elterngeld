@@ -1,0 +1,1201 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "de-elterngeld",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "80,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "2000",
+          200000
+        ],
+        [
+          "2000.00",
+          200000
+        ],
+        [
+          "175000.00",
+          17500000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "2000.123",
+          null
+        ]
+      ],
+      "basis": "DE-EUR-BEEG: Strict non-negative EUR parser (0.00..1000000.00, 2 decimal places / cents, ungrouped, unsigned)"
+    },
+    "fields": {
+      "priorYearTaxableIncomeEurField": {
+        "field": "priorYearTaxableIncomeEur",
+        "outputId": "eligible",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "175001.00",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "80,000.00",
+            null
+          ],
+          [
+            "80000.123",
+            null
+          ]
+        ],
+        "basis": "Household prior-year taxable income zvE in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+      },
+      "preBirthElterngeldNetEurField": {
+        "field": "preBirthElterngeldNetEur",
+        "outputId": "monthlyBasiselterngeldEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "1200.00",
+          80400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-50.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "2,000.00",
+            null
+          ],
+          [
+            "2000.123",
+            null
+          ]
+        ],
+        "basis": "Pre-birth monthly Elterngeld-Netto in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+      },
+      "partTimeNetEurField": {
+        "field": "partTimeNetEur",
+        "outputId": "monthlyElterngeldPlusEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "1400.00",
+          39000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "1,400.00",
+            null
+          ]
+        ],
+        "basis": "Post-birth part-time net income in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+      },
+      "basisMonthsField": {
+        "field": "basisMonths",
+        "outputId": "totalElterngeldEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "14",
+          1820000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "15",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ]
+        ],
+        "basis": "Basiselterngeld months claimed (integer 0..14)"
+      },
+      "plusMonthsField": {
+        "field": "plusMonths",
+        "outputId": "within14MonthCap",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "4",
+          true
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "29",
+            null
+          ],
+          [
+            "12.5",
+            null
+          ]
+        ],
+        "basis": "ElterngeldPlus months claimed (integer 0..28)"
+      },
+      "siblingBonusField": {
+        "field": "siblingBonus",
+        "outputId": "monthlyBasiselterngeldEur",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "yes",
+          143000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "true",
+            null
+          ],
+          [
+            "2",
+            null
+          ]
+        ],
+        "basis": "Geschwisterbonus enum (no / yes)"
+      }
+    },
+    "boundaries": {
+      "zve175kCliff": {
+        "field": "priorYearTaxableIncomeEur",
+        "outputId": "eligible",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "174999.99",
+          true
+        ],
+        "at": [
+          "175000.00",
+          true
+        ],
+        "after": [
+          "175000.01",
+          false
+        ],
+        "basis": "BEEG § 1 Abs. 8 (eff. 2025-04-01): zvE <= €175,000.00 is eligible; zvE > €175,000.00 is ineligible (€0.00)"
+      },
+      "replacementRateStepDown": {
+        "field": "preBirthElterngeldNetEur",
+        "outputId": "replacementRateBps",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "1200.00",
+          6700
+        ],
+        "at": [
+          "1220.00",
+          6600
+        ],
+        "after": [
+          "1240.00",
+          6500
+        ],
+        "basis": "BEEG § 2 Abs. 2: 67% at €1,200, 66% at €1,220, 65% at >=€1,240"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6500,
+        "monthlyBasiselterngeldEur": 130000,
+        "monthlyElterngeldPlusEur": 65000,
+        "siblingBonusBasisEur": 0,
+        "totalElterngeldEur": 1560000,
+        "within14MonthCap": true
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Default & LAW-SPEC Case 2: zvE €80,000, net €2,000, 12m Basis -> 65% = €1,300/mo, €15,600 total — 2000*0.65=1300; plus=650; 12*1300=15600"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "175001.00",
+        "preBirthElterngeldNetEur": "2500.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": false,
+        "monthlyBasiselterngeldEur": 0,
+        "monthlyElterngeldPlusEur": 0,
+        "siblingBonusBasisEur": 0,
+        "totalElterngeldEur": 0
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: zvE €175,001 > €175,000 cap -> ineligible €0.00 — BEEG § 1 Abs. 8: zvE €175,001 > €175,000 -> ineligible €0.00"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "175000.00",
+        "preBirthElterngeldNetEur": "2500.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6500,
+        "monthlyBasiselterngeldEur": 162500,
+        "monthlyElterngeldPlusEur": 81250,
+        "totalElterngeldEur": 1950000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "zvE CLIFF EXACT €175,000.00 -> eligible, net €2,500 -> €1,625/mo — zvE €175,000.00 <= €175,000.00 -> eligible; 2500*0.65=1625; 12*1625=19500"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "175000.01",
+        "preBirthElterngeldNetEur": "2500.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": false,
+        "monthlyBasiselterngeldEur": 0,
+        "monthlyElterngeldPlusEur": 0,
+        "totalElterngeldEur": 0
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "zvE CLIFF €175,000.01 -> ineligible €0.00 — zvE €175,000.01 exceeds €175,000.00 by 1 cent -> ineligible €0.00"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "100000.00",
+        "preBirthElterngeldNetEur": "3000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6500,
+        "monthlyBasiselterngeldEur": 180000,
+        "monthlyElterngeldPlusEur": 90000,
+        "totalElterngeldEur": 2160000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Net €3,000, zvE €100,000 -> capped at €1,800/mo Basis, €900/mo Plus — min(3000,2770)*0.65=1800.50 -> capped at 1800.00; 12*1800=21600"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "40000.00",
+        "preBirthElterngeldNetEur": "0.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 10000,
+        "monthlyBasiselterngeldEur": 30000,
+        "monthlyElterngeldPlusEur": 15000,
+        "totalElterngeldEur": 360000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Net €0, zvE €40,000 -> statutory minimum €300/mo Basis, €150/mo Plus — 0 net floored at €300 Basis / €150 Plus; 12*300=3600"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "50000.00",
+        "preBirthElterngeldNetEur": "1200.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6700,
+        "monthlyBasiselterngeldEur": 80400,
+        "monthlyElterngeldPlusEur": 40200,
+        "totalElterngeldEur": 964800
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Net €1,200, zvE €50,000 -> 67% = €804/mo Basis, €402/mo Plus — 1200*0.67=804; plus=402; 12*804=9648"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "1000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6700,
+        "monthlyBasiselterngeldEur": 67000,
+        "monthlyElterngeldPlusEur": 33500,
+        "totalElterngeldEur": 804000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Net €1,000 lower edge of 67% plateau -> €670/mo — 1000*0.67=670; plus=335; 12*670=8040"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "1100.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6700,
+        "monthlyBasiselterngeldEur": 73700,
+        "monthlyElterngeldPlusEur": 36850,
+        "totalElterngeldEur": 884400
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Net €1,100 mid 67% plateau -> €737/mo — 1100*0.67=737; plus=368.50; 12*737=8844"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "1220.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6600,
+        "monthlyBasiselterngeldEur": 80520,
+        "monthlyElterngeldPlusEur": 40260,
+        "totalElterngeldEur": 966240
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Step-down midpoint Net €1,220 -> 66% = €805.20/mo — rate=67%-(20/2)*0.1%=66%; 1220*0.66=805.20; 12*805.20=9662.40"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "1202.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6690,
+        "monthlyBasiselterngeldEur": 80414,
+        "monthlyElterngeldPlusEur": 40207,
+        "totalElterngeldEur": 964968
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Step-down Net €1,202 -> 66.9% = €804.14/mo HALF_UP — 1202*0.669=804.138->804.14; plus=402.07; 12*804.14=9649.68"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "1240.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6500,
+        "monthlyBasiselterngeldEur": 80600,
+        "monthlyElterngeldPlusEur": 40300,
+        "totalElterngeldEur": 967200
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Step-down end Net €1,240 -> 65% = €806.00/mo — 1240*0.65=806.00; plus=403.00; 12*806=9672"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "800.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 7700,
+        "monthlyBasiselterngeldEur": 61600,
+        "monthlyElterngeldPlusEur": 30800,
+        "totalElterngeldEur": 739200
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Geringverdiener Net €800 -> 77% = €616.00/mo — rate=67%+(200/2)*0.1%=77%; 800*0.77=616.00; 12*616=7392"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "500.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 9200,
+        "monthlyBasiselterngeldEur": 46000,
+        "monthlyElterngeldPlusEur": 23000,
+        "totalElterngeldEur": 552000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Geringverdiener Net €500 -> 92% = €460.00/mo — rate=67%+(500/2)*0.1%=92%; 500*0.92=460.00; 12*460=5520"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "340.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 10000,
+        "monthlyBasiselterngeldEur": 34000,
+        "monthlyElterngeldPlusEur": 17000,
+        "totalElterngeldEur": 408000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Geringverdiener 100% cap edge Net €340 -> 100% = €340.00/mo — rate=67%+(660/2)*0.1%=100%; 340*1.00=340.00; 12*340=4080"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "250.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 10000,
+        "monthlyBasiselterngeldEur": 30000,
+        "monthlyElterngeldPlusEur": 15000,
+        "totalElterngeldEur": 360000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Low net €250 -> 100% = €250 -> floored at €300.00/mo — 250*1.00=250 -> floored at statutory min €300 Basis / €150 Plus"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2769.23",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6500,
+        "monthlyBasiselterngeldEur": 180000,
+        "monthlyElterngeldPlusEur": 90000,
+        "totalElterngeldEur": 2160000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Net €2,769.23 -> 65% = €1,800.00 exact cap threshold — 2769.23*0.65=1799.9995->1800.00"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2770.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "replacementRateBps": 6500,
+        "monthlyBasiselterngeldEur": 180000,
+        "monthlyElterngeldPlusEur": 90000,
+        "totalElterngeldEur": 2160000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Net €2,770.00 -> 65% = €1,800.50 -> capped at €1,800.00 — 2770*0.65=1800.50 -> capped at €1,800.00"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "14",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyBasiselterngeldEur": 130000,
+        "totalElterngeldEur": 1820000,
+        "within14MonthCap": true
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "14 partner months Basis, net €2,000 -> €18,200.00 total — 14*1300=18200; 14.0 Basis-equivalents <= 14"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "0",
+        "plusMonths": "24",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyElterngeldPlusEur": 65000,
+        "totalElterngeldEur": 1560000,
+        "within14MonthCap": true
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "24 months pure ElterngeldPlus (no part-time), net €2,000 -> €15,600.00 — 24*650=15600; 12.0 Basis-equivalents <= 14"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "0",
+        "plusMonths": "28",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyElterngeldPlusEur": 65000,
+        "totalElterngeldEur": 1820000,
+        "within14MonthCap": true
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "28 months pure ElterngeldPlus (partner max), net €2,000 -> €18,200.00 — 28*650=18200; 14.0 Basis-equivalents <= 14"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "6",
+        "plusMonths": "12",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyBasiselterngeldEur": 130000,
+        "monthlyElterngeldPlusEur": 65000,
+        "totalElterngeldEur": 1560000,
+        "within14MonthCap": true
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Mix 6 Basis + 12 Plus (12.0 equiv), net €2,000 -> €15,600.00 — 6*1300 + 12*650 = 15600; 12.0 Basis-equivalents <= 14"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "10",
+        "plusMonths": "10",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "totalElterngeldEur": 1950000,
+        "within14MonthCap": false
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Over 14 Basis-equiv budget: 10 Basis + 10 Plus (15.0 equiv) — 10*1300 + 10*650 = 19500; 15.0 > 14.0 -> within14MonthCap=false"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "800.00",
+        "basisMonths": "0",
+        "plusMonths": "24",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyElterngeldPlusEur": 65000,
+        "totalElterngeldEur": 1560000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Part-time €800 in ElterngeldPlus -> Deckelungsbetrag €650/mo hit — (2000-800)*0.65=780 -> capped at Deckelungsbetrag €650/mo"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "1400.00",
+        "basisMonths": "0",
+        "plusMonths": "24",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyElterngeldPlusEur": 39000,
+        "totalElterngeldEur": 936000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Part-time €1,400 in ElterngeldPlus -> €390/mo (below Deckelung) — (2000-1400)*0.65=390; 24*390=9360"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "1900.00",
+        "basisMonths": "0",
+        "plusMonths": "12",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyElterngeldPlusEur": 15000,
+        "totalElterngeldEur": 180000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Part-time €1,900 in ElterngeldPlus -> €150/mo floor hit — (2000-1900)*0.65=65 -> floored at €150/mo; 12*150=1800"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "4000.00",
+        "partTimeNetEur": "1500.00",
+        "basisMonths": "0",
+        "plusMonths": "24",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyBasiselterngeldEur": 180000,
+        "monthlyElterngeldPlusEur": 82550,
+        "totalElterngeldEur": 1981200
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Part-time €1,500 with pre-birth €4,000 (>€2,770 cap) -> €825.50/mo Plus — min(4000,2770)-1500=1270; 1270*0.65=825.50; 24*825.50=19812"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "yes"
+      },
+      "expected": {
+        "eligible": true,
+        "siblingBonusBasisEur": 13000,
+        "monthlyBasiselterngeldEur": 143000,
+        "monthlyElterngeldPlusEur": 71500,
+        "totalElterngeldEur": 1716000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Geschwisterbonus (+10%) on €2,000 net -> €1,430 Basis, €715 Plus — 1300+130=1430 Basis; 650+65=715 Plus; 12*1430=17160"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "0.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "yes"
+      },
+      "expected": {
+        "eligible": true,
+        "siblingBonusBasisEur": 7500,
+        "monthlyBasiselterngeldEur": 37500,
+        "monthlyElterngeldPlusEur": 18750,
+        "totalElterngeldEur": 450000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Geschwisterbonus minimum floor on €0 net -> €375 Basis, €187.50 Plus — 300+75=375 Basis; 150+37.50=187.50 Plus; 12*375=4500"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "3000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "yes"
+      },
+      "expected": {
+        "eligible": true,
+        "siblingBonusBasisEur": 18000,
+        "monthlyBasiselterngeldEur": 198000,
+        "monthlyElterngeldPlusEur": 99000,
+        "totalElterngeldEur": 2376000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Geschwisterbonus on €3,000 net -> €1,980 Basis, €990 Plus — 1800+180=1980 Basis; 900+90=990 Plus; 12*1980=23760"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "200000.00",
+        "preBirthElterngeldNetEur": "3000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "yes"
+      },
+      "expected": {
+        "eligible": false,
+        "siblingBonusBasisEur": 0,
+        "monthlyBasiselterngeldEur": 0,
+        "monthlyElterngeldPlusEur": 0,
+        "totalElterngeldEur": 0
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Geschwisterbonus when zvE €200,000 > €175,000 -> STILL €0.00 — Ineligible zvE zeroes out both base and sibling bonus"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "0",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyBasiselterngeldEur": 130000,
+        "monthlyElterngeldPlusEur": 65000,
+        "totalElterngeldEur": 0,
+        "within14MonthCap": true
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "Zero months claimed (0 Basis + 0 Plus) -> €0 total, monthly rates preserved — 0*1300+0*650=0; monthly rates remain €1,300 / €650"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2025-04-01",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "175001.00",
+        "preBirthElterngeldNetEur": "2500.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": false,
+        "monthlyBasiselterngeldEur": 0,
+        "totalElterngeldEur": 0
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "WINDOW START 2025-04-01: €175,000 zvE cap effective date — Active on effective start date 2025-04-01"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-12-31",
+      "ruleVersion": "de-elterngeld-beeg-2026",
+      "input": {
+        "priorYearTaxableIncomeEur": "80000.00",
+        "preBirthElterngeldNetEur": "2000.00",
+        "partTimeNetEur": "0.00",
+        "basisMonths": "12",
+        "plusMonths": "0",
+        "siblingBonus": "no"
+      },
+      "expected": {
+        "eligible": true,
+        "monthlyBasiselterngeldEur": 130000,
+        "monthlyElterngeldPlusEur": 65000,
+        "totalElterngeldEur": 1560000
+      },
+      "sourceRefs": [
+        "https://familienportal.de/familienportal/familienleistungen/elterngeld"
+      ],
+      "derivation": [
+        "WINDOW END 2026-12-31: Default 12m Basis — Active on effective end date 2026-12-31"
+      ]
+    }
+  ]
+}

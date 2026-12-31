@@ -1,0 +1,72 @@
+{
+  "slug": "de-elterngeld",
+  "region": "DE",
+  "modelFamily": "M06",
+  "defaultLang": "de",
+  "themeColor": "#1d4ed8",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "Germany Elterngeld Basis & Plus Calculator (2026)",
+  "displayNameZh": "德國育兒津貼 Elterngeld 2026 試算",
+  "shortName": "DE Elterngeld 2026",
+  "descriptionEn": "Calculate German Basiselterngeld (€300–€1,800/mo) and ElterngeldPlus (€150–€900/mo) under 2026 BEEG rules including the €175,000 zvE income cap, 65%–100% replacement rate, part-time offset, and Geschwisterbonus offline.",
+  "langs": ["de", "en", "zh-TW"],
+  "presets": {
+    "basis12": {
+      "priorYearTaxableIncomeEur": "80000.00",
+      "preBirthElterngeldNetEur": "2000.00",
+      "partTimeNetEur": "0.00",
+      "basisMonths": "12",
+      "plusMonths": "0",
+      "siblingBonus": "no"
+    },
+    "maxCap": {
+      "priorYearTaxableIncomeEur": "100000.00",
+      "preBirthElterngeldNetEur": "3000.00",
+      "partTimeNetEur": "0.00",
+      "basisMonths": "14",
+      "plusMonths": "0",
+      "siblingBonus": "no"
+    },
+    "plusMix": {
+      "priorYearTaxableIncomeEur": "80000.00",
+      "preBirthElterngeldNetEur": "2000.00",
+      "partTimeNetEur": "1100.00",
+      "basisMonths": "6",
+      "plusMonths": "12",
+      "siblingBonus": "no"
+    },
+    "overZve": {
+      "priorYearTaxableIncomeEur": "175001.00",
+      "preBirthElterngeldNetEur": "2500.00",
+      "partTimeNetEur": "0.00",
+      "basisMonths": "12",
+      "plusMonths": "0",
+      "siblingBonus": "no"
+    }
+  },
+  "directoryNames": {
+    "en": "Elterngeld Split (DE)",
+    "zh-TW": "德國育兒津貼試算 (DE)",
+    "zh-CN": "德国育儿津贴试算 (DE)",
+    "ja": "ドイツ育児手当試算 (DE)",
+    "ko": "독일 육아수당 계산기 (DE)",
+    "es": "Elterngeld Alemania (DE)",
+    "pt": "Elterngeld Alemanha (DE)",
+    "fr": "Elterngeld Allemagne (DE)",
+    "de": "Elterngeld Basis & Plus (DE)",
+    "it": "Elterngeld Germania (DE)",
+    "ru": "Пособие Elterngeld (DE)",
+    "tr": "Almanya Elterngeld (DE)",
+    "ar": "حاسبة إلترنغلد ألمانيا (DE)",
+    "hi": "जर्मनी एल्टरनगेल्ड (DE)",
+    "bn": "জার্মানি এলটার্নগেল্ড (DE)",
+    "id": "Elterngeld Jerman (DE)",
+    "vi": "Tính trợ cấp Elterngeld (DE)",
+    "th": "คำนวณเงินเลี้ยงดูบุตรเยอรมนี (DE)"
+  },
+  "lawScopeZh": "德國 2026 育兒津貼 Elterngeld（BEEG § 1 Abs. 8 年所得上限 €175,000 zvE、65%–100% 所得替代率、Basiselterngeld €300–€1,800、ElterngeldPlus €150–€900、兼職折抵與 Geschwisterbonus +10% 雙胞胎／手足加給）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "德國 2026 Elterngeld Basis 與 Plus 育兒津貼即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（Basiselterngeld 月額、ElterngeldPlus 月額與總領金額）與完整明細",
+  "phoneReasonZh": "行動裝置快速確認 2026 €175,000 zvE 排富資格與 Basis／Plus 育兒津貼金額",
+  "desktopReasonZh": "桌面瀏覽器核對 2026 BEEG 法定替代率、兼職折抵、手足加給與 A4 列印存檔"
+}

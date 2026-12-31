@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "de-elterngeld",
+  "defaultLang": "de",
+  "accent": "#1d4ed8",
+  "accentSoft": "#eff6ff",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "c1204cc235a96034743ccbc79809a4c7c4aa6c87fd42733fe406be469b4b8314",
+    "site.js": "fda6c5c48721b72961e1af4ffc34ac617f551e243138371e7f109e6e2fb9fcee",
+    "download.js": "cbd0e38fcfea864c0f5980e5a9d4fd0175379b6014fa2ad8b31118f87cd74fc8",
+    "style.css": "d37973aa5e5b84ffa92de4881ec22bcc2ba74427771ecc8b281f615beeef9d3f"
+  }
+}

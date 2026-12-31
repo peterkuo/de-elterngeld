@@ -1,0 +1,257 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "80,000.00",
+      null
+    ],
+    "min": "0",
+    "max": "100000000",
+    "extra": [
+      [
+        "0",
+        0
+      ],
+      [
+        "2000",
+        200000
+      ],
+      [
+        "2000.00",
+        200000
+      ],
+      [
+        "175000.00",
+        17500000
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "2000.123",
+        null
+      ]
+    ],
+    "basis": "DE-EUR-BEEG: Strict non-negative EUR parser (0.00..1000000.00, 2 decimal places / cents, ungrouped, unsigned)"
+  },
+  "fields": {
+    "priorYearTaxableIncomeEurField": {
+      "field": "priorYearTaxableIncomeEur",
+      "outputId": "eligible",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "175001.00",
+        false
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "80,000.00",
+          null
+        ],
+        [
+          "80000.123",
+          null
+        ]
+      ],
+      "basis": "Household prior-year taxable income zvE in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+    },
+    "preBirthElterngeldNetEurField": {
+      "field": "preBirthElterngeldNetEur",
+      "outputId": "monthlyBasiselterngeldEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "1200.00",
+        80400
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-50.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "2,000.00",
+          null
+        ],
+        [
+          "2000.123",
+          null
+        ]
+      ],
+      "basis": "Pre-birth monthly Elterngeld-Netto in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+    },
+    "partTimeNetEurField": {
+      "field": "partTimeNetEur",
+      "outputId": "monthlyElterngeldPlusEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "1400.00",
+        39000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "1,400.00",
+          null
+        ]
+      ],
+      "basis": "Post-birth part-time net income in EUR (0.00..1000000.00, ungrouped, <=2dp)"
+    },
+    "basisMonthsField": {
+      "field": "basisMonths",
+      "outputId": "totalElterngeldEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "14",
+        1820000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "15",
+          null
+        ],
+        [
+          "6.5",
+          null
+        ]
+      ],
+      "basis": "Basiselterngeld months claimed (integer 0..14)"
+    },
+    "plusMonthsField": {
+      "field": "plusMonths",
+      "outputId": "within14MonthCap",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "4",
+        true
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "29",
+          null
+        ],
+        [
+          "12.5",
+          null
+        ]
+      ],
+      "basis": "ElterngeldPlus months claimed (integer 0..28)"
+    },
+    "siblingBonusField": {
+      "field": "siblingBonus",
+      "outputId": "monthlyBasiselterngeldEur",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "yes",
+        143000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "true",
+          null
+        ],
+        [
+          "2",
+          null
+        ]
+      ],
+      "basis": "Geschwisterbonus enum (no / yes)"
+    }
+  },
+  "boundaries": {
+    "zve175kCliff": {
+      "field": "priorYearTaxableIncomeEur",
+      "outputId": "eligible",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "174999.99",
+        true
+      ],
+      "at": [
+        "175000.00",
+        true
+      ],
+      "after": [
+        "175000.01",
+        false
+      ],
+      "basis": "BEEG § 1 Abs. 8 (eff. 2025-04-01): zvE <= €175,000.00 is eligible; zvE > €175,000.00 is ineligible (€0.00)"
+    },
+    "replacementRateStepDown": {
+      "field": "preBirthElterngeldNetEur",
+      "outputId": "replacementRateBps",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "1200.00",
+        6700
+      ],
+      "at": [
+        "1220.00",
+        6600
+      ],
+      "after": [
+        "1240.00",
+        6500
+      ],
+      "basis": "BEEG § 2 Abs. 2: 67% at €1,200, 66% at €1,220, 65% at >=€1,240"
+    }
+  }
+}

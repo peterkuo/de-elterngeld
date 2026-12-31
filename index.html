@@ -1,253 +1,218 @@
 <!doctype html>
-<html lang="en">
+<html lang="de" data-region="DE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Elterngeld Basis vs Plus — Compare German Basiselterngeld (12+2) and ElterngeldPlus + Partnerschaftsbonus splits locally with zero data upload.">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="Calculate German Basiselterngeld (€300–€1,800/mo) and ElterngeldPlus (€150–€900/mo) under 2026 BEEG rules including the €175,000 zvE income cap, 65%–100% replacement rate, part-time offset, and Geschwisterbonus offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Elterngeld Basis vs. Plus (DE)">
-  <meta property="og:description" content="Compare German Basiselterngeld (12+2) and ElterngeldPlus + Partnerschaftsbonus combinations locally without uploading salaries.">
-  <title>Elterngeld</title>
+  <meta property="og:title" content="Elterngeld Basis &amp; Plus Rechner Deutschland (2026)">
+  <meta property="og:description" content="Offline calculator for German Basiselterngeld and ElterngeldPlus (2026 BEEG) with €175,000 zvE cap, 65%–100% rate, and Geschwisterbonus.">
+  <title>Elterngeld Basis &amp; Plus Rechner Deutschland (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
-  <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Zum Rechner springen</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong data-text="appTitle">Elterngeld</strong>
-          <span class="region-tag" data-text="regionBadge">Germany · BEEG</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M7 8h10M7 12h10M7 16h6" fill="none"></path>
+          </svg>
+          <strong data-text="appName">Elterngeld 2026 (DE)</strong>
         </div>
-        <small class="version-line" dir="ltr"><span id="version"></span> · Beta <span class="by-taione">by TaiOne</span></small>
+        <span class="sub" data-text="appSub">Deutschland · BEEG 2026 · €175.000 zvE-Grenze · Basis &amp; Plus</span>
       </div>
-      <div class="header-actions">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      <div class="top-actions">
+        <label class="sr-only" for="langSelect" data-text="langLabel">Sprache</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="de" selected>Deutsch</option>
+          <option value="en">EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="de-elterngeld-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline-Version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">Info</button>
       </div>
     </header>
 
-    <section class="card hero-card" aria-labelledby="resultsHeading">
-      <div class="section-head">
-        <h2 id="resultsHeading" data-text="resultsHeading">Comparison vs. Pure Basis</h2>
-        <div class="action-group">
-          <button id="shareBtn" type="button" class="btn-primary" data-text="sharePlan">Share split</button>
-          <button id="reset" type="button" class="btn-subtle" data-text="clear">Reset</button>
-        </div>
-      </div>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">BEEG ab 01.04.2025: €175.000 zvE-Grenze · 65 %–100 % Ersatzrate · €300–€1.800 Basis · €150–€900 Plus</span>
+    </div>
 
-      <div class="metrics-grid">
-        <div class="metric metric-primary">
-          <span class="metric-label" data-text="metricElterngeld">Total Elterngeld</span>
-          <output id="outElterngeld" class="num" dir="ltr">0 €</output>
-          <small id="outElterngeldDelta" class="delta num" dir="ltr"></small>
-        </div>
-        <div class="metric">
-          <span class="metric-label" data-text="metricHousehold">Elterngeld + Part-time</span>
-          <output id="outHousehold" class="num" dir="ltr">0 €</output>
-          <small id="outHouseholdDelta" class="delta num" dir="ltr"></small>
-        </div>
-        <div class="metric">
-          <span class="metric-label" data-text="metricDuration">Coverage Span</span>
-          <output id="outDuration" class="num" dir="ltr">0</output>
-          <small id="outDurationDelta" class="delta num" dir="ltr"></small>
-        </div>
-      </div>
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
 
-      <div class="rates-row">
-        <div class="rate-chip">
-          <span data-text="rateDetailA">Parent A rates</span>
-          <strong id="rateA" class="num" dir="ltr"></strong>
-        </div>
-        <div id="rateBWrap" class="rate-chip">
-          <span data-text="rateDetailB">Parent B rates</span>
-          <strong id="rateB" class="num" dir="ltr"></strong>
-        </div>
-      </div>
-
-      <div class="timeline-box">
-        <div class="timeline-head">
-          <span data-text="timelineHeading">Timeline Preview</span>
-          <span id="budgetStatus" class="budget-pill num"></span>
-        </div>
-        <div id="timelineChart" class="timeline-chart" aria-live="polite"></div>
-        <div class="legend">
-          <span class="leg-item"><i class="swatch swatch-basis"></i><span data-text="legendBasis">Basis</span></span>
-          <span class="leg-item"><i class="swatch swatch-plus"></i><span data-text="legendPlus">ElterngeldPlus</span></span>
-          <span class="leg-item"><i class="swatch swatch-bonus"></i><span data-text="legendBonus">Partnerschaftsbonus</span></span>
-        </div>
-      </div>
-
-      <div id="warningsBox" class="warnings" hidden></div>
-      <p class="disclaimer" data-text="disclaimer"></p>
+    <section class="mobile-summary-strip" aria-label="Elterngeld Summary">
+      <div class="ms-item"><span data-text="msBasis">Basis / Mon.</span><strong id="msBasisVal">€ 1.300,00</strong></div>
+      <div class="ms-item"><span data-text="msPlus">Plus / Mon.</span><strong id="msPlusVal">€ 650,00</strong></div>
+      <div class="ms-item"><span data-text="msTotal">Gesamt</span><strong id="msTotalVal">€ 15.600,00</strong></div>
     </section>
 
-    <div class="workspace-grid">
-      <section class="card" aria-labelledby="presetsHeading">
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
         <div class="section-head">
-          <h2 id="presetsHeading" data-text="presetsHeading">Split Strategy</h2>
-          <div class="segmented" role="group" aria-label="Family mode">
-            <button id="modeCouple" type="button" class="seg-btn is-active" aria-pressed="true" data-text="modeCouple">Couple (12+2)</button>
-            <button id="modeSingle" type="button" class="seg-btn" aria-pressed="false" data-text="modeSingle">Single parent (14)</button>
+          <h1 id="inputsHeading" data-text="inputsHeading">Einkommen, Monate &amp; Bonus (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Zurücksetzen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="basis12" data-text="presetBasis12">Basis 12 Mon. (€2.000)</button>
+          <button type="button" class="chip" data-preset="maxCap" data-text="presetMaxCap">Höchstsatz 14 Mon.</button>
+          <button type="button" class="chip" data-preset="plusMix" data-text="presetPlusMix">Mix 6 Basis + 12 Plus</button>
+          <button type="button" class="chip" data-preset="overZve" data-text="presetOverZve">Über €175.000 zvE</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field field-wide">
+            <label for="priorYearTaxableIncomeEur" data-text="lblZve">Vorjahres-zvE Haushalt (EUR/Jahr)</label>
+            <input id="priorYearTaxableIncomeEur" name="priorYearTaxableIncomeEur" type="text" inputmode="decimal" autocomplete="off" value="80000.00">
+            <small class="hint" data-text="hintZve">Zu versteuerndes Einkommen im Kalenderjahr vor Geburt (Grenze €175.000 ab 01.04.2025, ohne Tausenderpunkte).</small>
+          </div>
+          <div class="field">
+            <label for="preBirthElterngeldNetEur" data-text="lblPreNet">Elterngeld-Netto vor Geburt (EUR)</label>
+            <input id="preBirthElterngeldNetEur" name="preBirthElterngeldNetEur" type="text" inputmode="decimal" autocomplete="off" value="2000.00">
+            <small class="hint" data-text="hintPreNet">Monatliches Netto vor Geburt (gedeckelt bei €2.770 für Höchstsatz €1.800).</small>
+          </div>
+          <div class="field">
+            <label for="partTimeNetEur" data-text="lblPartTime">Teilzeit-Netto im Plus (EUR/Mon.)</label>
+            <input id="partTimeNetEur" name="partTimeNetEur" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            <small class="hint" data-text="hintPartTime">Optionales Teilzeit-Netto während ElterngeldPlus-Monaten (0 = kein Zuverdienst).</small>
+          </div>
+          <div class="field">
+            <label for="basisMonths" data-text="lblBasisMonths">Basiselterngeld-Monate (0–14)</label>
+            <input id="basisMonths" name="basisMonths" type="text" inputmode="numeric" autocomplete="off" value="12">
+            <small class="hint" data-text="hintBasisMonths">12 Monate regulär, bis 14 mit Partnermonaten.</small>
+          </div>
+          <div class="field">
+            <label for="plusMonths" data-text="lblPlusMonths">ElterngeldPlus-Monate (0–28)</label>
+            <input id="plusMonths" name="plusMonths" type="text" inputmode="numeric" autocomplete="off" value="0">
+            <small class="hint" data-text="hintPlusMonths">2 Plus-Monate entsprechen 1 Basis-Monat.</small>
+          </div>
+          <div class="field field-wide">
+            <label for="siblingBonus" data-text="lblSibling">Geschwisterbonus (§ 2a BEEG)</label>
+            <select id="siblingBonus" name="siblingBonus">
+              <option value="no" data-text="sibNo" selected>Kein Geschwisterbonus</option>
+              <option value="yes" data-text="sibYes">Geschwisterbonus (+10 %)</option>
+            </select>
+            <small class="hint" data-text="hintSibling">+10 % Zuschlag (mind. +€75 Basis / +€37,50 Plus) bei weiterem Kind unter 3 J. oder zwei Kindern unter 6 J.</small>
           </div>
         </div>
 
-        <div class="preset-row" role="group" aria-label="Presets">
-          <button id="presetBasis" type="button" class="preset-btn" data-text="presetBasis">Classic Basis (12+2)</button>
-          <button id="presetMix" type="button" class="preset-btn is-active" data-text="presetMix">Mix Basis + Plus</button>
-          <button id="presetMaxPlus" type="button" class="preset-btn" data-text="presetMaxPlus">Max Plus + Bonus</button>
-        </div>
-
-        <div class="split-list">
-          <div class="parent-block">
-            <h3 data-text="parentA">Parent A</h3>
-            <div class="stepper-grid">
-              <div class="stepper">
-                <span data-text="basisMonths">Basis</span>
-                <div class="stepper-ctrl">
-                  <button id="aBasisDec" type="button" class="step-btn" aria-label="Decrease Parent A Basis">−</button>
-                  <output id="aBasisVal" class="num" dir="ltr">6</output>
-                  <button id="aBasisInc" type="button" class="step-btn" aria-label="Increase Parent A Basis">+</button>
-                </div>
-              </div>
-              <div class="stepper">
-                <span data-text="plusMonths">Plus</span>
-                <div class="stepper-ctrl">
-                  <button id="aPlusDec" type="button" class="step-btn" aria-label="Decrease Parent A Plus">−</button>
-                  <output id="aPlusVal" class="num" dir="ltr">12</output>
-                  <button id="aPlusInc" type="button" class="step-btn" aria-label="Increase Parent A Plus">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="splitBBlock" class="parent-block">
-            <h3 data-text="parentB">Parent B</h3>
-            <div class="stepper-grid">
-              <div class="stepper">
-                <span data-text="basisMonths">Basis</span>
-                <div class="stepper-ctrl">
-                  <button id="bBasisDec" type="button" class="step-btn" aria-label="Decrease Parent B Basis">−</button>
-                  <output id="bBasisVal" class="num" dir="ltr">2</output>
-                  <button id="bBasisInc" type="button" class="step-btn" aria-label="Increase Parent B Basis">+</button>
-                </div>
-              </div>
-              <div class="stepper">
-                <span data-text="plusMonths">Plus</span>
-                <div class="stepper-ctrl">
-                  <button id="bPlusDec" type="button" class="step-btn" aria-label="Decrease Parent B Plus">−</button>
-                  <output id="bPlusVal" class="num" dir="ltr">0</output>
-                  <button id="bPlusInc" type="button" class="step-btn" aria-label="Increase Parent B Plus">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div id="bonusBlock" class="bonus-row">
-            <span class="bonus-label" data-text="bonusLabel">Partnerschaftsbonus (24–32 h/wk both)</span>
-            <div class="segmented" role="group" aria-label="Partnerschaftsbonus">
-              <button id="bonus0" type="button" class="seg-btn is-active" aria-pressed="true" data-text="bonusNone">0 mo</button>
-              <button id="bonus2" type="button" class="seg-btn" aria-pressed="false" data-text="bonus2">+2 mo each</button>
-              <button id="bonus3" type="button" class="seg-btn" aria-pressed="false" data-text="bonus3">+3 mo each</button>
-              <button id="bonus4" type="button" class="seg-btn" aria-pressed="false" data-text="bonus4">+4 mo each</button>
-            </div>
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">In diesem Browser speichern</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Gespeicherte Daten löschen</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Löschen bestätigen?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Abbrechen</button>
           </div>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="incomeHeading">
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
         <div class="section-head">
-          <h2 id="incomeHeading" data-text="incomeHeading">Monthly Net Income</h2>
-          <button id="sampleBtn" type="button" class="btn-subtle" data-text="loadExample">Sample</button>
+          <h2 id="resultsHeading" data-text="resultsHeading">Elterngeld Berechnung (2026)</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Kopieren</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">CSV-Export</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Teilen</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">A4 drucken</button>
+          </div>
         </div>
 
-        <div class="income-grid">
-          <div class="parent-income">
-            <h3 data-text="parentA">Parent A</h3>
-            <label class="field">
-              <span data-text="preNet">Before birth (€/mo)</span>
-              <input id="aPre" type="number" inputmode="decimal" min="0" max="20000" step="50" value="2400">
-            </label>
-            <label class="field">
-              <span data-text="partNet">Part-time in Plus (€/mo)</span>
-              <input id="aPart" type="number" inputmode="decimal" min="0" max="20000" step="50" value="1100">
-            </label>
-          </div>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
-          <div id="incomeBBlock" class="parent-income">
-            <h3 data-text="parentB">Parent B</h3>
-            <label class="field">
-              <span data-text="preNet">Before birth (€/mo)</span>
-              <input id="bPre" type="number" inputmode="decimal" min="0" max="20000" step="50" value="2800">
-            </label>
-            <label class="field">
-              <span data-text="partNet">Part-time in Plus (€/mo)</span>
-              <input id="bPart" type="number" inputmode="decimal" min="0" max="20000" step="50" value="1400">
-            </label>
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiBasis">Basiselterngeld / Monat</span>
+            <strong id="kpiBasisVal" class="kpi-value">€ 1.300,00</strong>
           </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiPlus">ElterngeldPlus / Monat</span>
+            <strong id="kpiPlusVal" class="kpi-value">€ 650,00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiTotal">Gesamtbetrag (Plan)</span>
+            <strong id="kpiTotalVal" class="kpi-value">€ 15.600,00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiRate">Ersatzrate (§ 2 BEEG)</span>
+            <strong id="kpiRateVal" class="kpi-value">65,0 %</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Gesetzliche Berechnungsdetails (BEEG 2026)</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowEligibility">Einkommensgrenze (€175.000 zvE)</dt><dd id="rowEligibilityVal">—</dd></div>
+            <div><dt data-text="rowRate">Angewandte Ersatzrate (§ 2 Abs. 2)</dt><dd id="rowRateVal">—</dd></div>
+            <div><dt data-text="rowBasis">Monatliches Basiselterngeld</dt><dd id="rowBasisVal">—</dd></div>
+            <div><dt data-text="rowPlus">Monatliches ElterngeldPlus</dt><dd id="rowPlusVal">—</dd></div>
+            <div><dt data-text="rowSibling">Geschwisterbonus (Basis/Mon.)</dt><dd id="rowSiblingVal">—</dd></div>
+            <div><dt data-text="rowBudget">Monatsbudget (max. 14 Basis-Äquiv.)</dt><dd id="rowBudgetVal">—</dd></div>
+            <div><dt data-text="rowTotal">Gesamt-Elterngeld im Zeitraum</dt><dd id="rowTotalVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Zwischenablage blockiert — Text unten markieren und kopieren:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Schließen</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
         </div>
       </section>
     </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Rechtsgrundlagen (2026) &amp; Grenzen</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://familienportal.de/familienportal/familienleistungen/elterngeld" target="_blank" rel="noopener noreferrer">BMFSFJ Familienportal — Elterngeld &amp; €175.000 Einkommensgrenze (ab 01.04.2025)</a></li>
+        <li><a href="https://www.gesetze-im-internet.de/beeg/" target="_blank" rel="noopener noreferrer">Bundeselterngeld- und Elternzeitgesetz (BEEG § 1 Abs. 8, § 2, § 2a, § 4, § 4a)</a></li>
+      </ul>
+    </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-    <p data-text="helpIntro"></p>
-    <h3 data-text="helpFormulaTitle"></h3>
-    <p data-text="helpFormulaBody"></p>
-    <h3 data-text="helpShareTitle"></h3>
-    <p data-text="helpShareBody"></p>
-    <p class="disclaimer" data-text="disclaimer"></p>
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">Info</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Schließen</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>de-elterngeld-beeg-2026</code> · <span id="activeVersion">v003</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="de-elterngeld.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatische Online-Updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Nach Updates suchen</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-    <footer>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore more tools by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=de-elterngeld&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastMsg"></span>
-    <button id="toastUndo" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

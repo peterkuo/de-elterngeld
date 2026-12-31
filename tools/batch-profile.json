@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "DE-EUR-BEEG: Strict non-negative EUR parser (0.00..1000000.00, 2 decimal places / cents, ungrouped, unsigned)",
+      "regional": true
+    },
+    "priorYearTaxableIncomeEurField": {
+      "kind": "field",
+      "basis": "Household prior-year taxable income zvE in EUR (0.00..1000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "preBirthElterngeldNetEurField": {
+      "kind": "field",
+      "basis": "Pre-birth monthly Elterngeld-Netto in EUR (0.00..1000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "partTimeNetEurField": {
+      "kind": "field",
+      "basis": "Post-birth part-time net income in EUR (0.00..1000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "basisMonthsField": {
+      "kind": "field",
+      "basis": "Basiselterngeld months claimed (integer 0..14)",
+      "regional": true
+    },
+    "plusMonthsField": {
+      "kind": "field",
+      "basis": "ElterngeldPlus months claimed (integer 0..28)",
+      "regional": true
+    },
+    "siblingBonusField": {
+      "kind": "field",
+      "basis": "Geschwisterbonus enum (no / yes)",
+      "regional": true
+    },
+    "zve175kCliff": {
+      "kind": "boundary",
+      "basis": "BEEG § 1 Abs. 8 (eff. 2025-04-01): zvE <= €175,000.00 is eligible; zvE > €175,000.00 is ineligible (€0.00)",
+      "regional": true
+    },
+    "replacementRateStepDown": {
+      "kind": "boundary",
+      "basis": "BEEG § 2 Abs. 2: 67% at €1,200, 66% at €1,220, 65% at >=€1,240",
+      "regional": true
+    }
+  }
+}
